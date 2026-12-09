@@ -1,0 +1,550 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://escenas/nivel.gd" id="Script_1"]
+[ext_resource type="PackedScene" path="res://escenas/plataforma.tscn" id="PackedScene_1"]
+[ext_resource type="PackedScene" path="res://escenas/nacho.tscn" id="PackedScene_2"]
+[ext_resource type="PackedScene" path="res://escenas/checkpoint.tscn" id="PackedScene_3"]
+[ext_resource type="PackedScene" path="res://escenas/carambano.tscn" id="PackedScene_4"]
+[ext_resource type="PackedScene" path="res://escenas/villano.tscn" id="PackedScene_5"]
+[ext_resource type="PackedScene" path="res://escenas/corona.tscn" id="PackedScene_6"]
+[ext_resource type="PackedScene" path="res://escenas/plataforma_intermitente.tscn" id="PackedScene_7"]
+[ext_resource type="PackedScene" path="res://escenas/lanzador.tscn" id="PackedScene_8"]
+[ext_resource type="PackedScene" path="res://escenas/pinchos.tscn" id="PackedScene_9"]
+[ext_resource type="PackedScene" path="res://escenas/meta.tscn" id="PackedScene_10"]
+[ext_resource type="PackedScene" path="res://escenas/jugador.tscn" id="PackedScene_11"]
+[ext_resource type="PackedScene" path="res://escenas/entorno.tscn" id="PackedScene_12"]
+
+[node name="Nivel3" type="Node3D"]
+script = ExtResource("Script_1")
+nivel_id = "nivel3"
+nombre_nivel = "Nivel 3 · El congelador"
+limite_caida_y = -8.5
+musica = "musica_nivel3"
+
+[node name="Plataformas" type="Node3D" parent="."]
+
+[node name="Coleccionables" type="Node3D" parent="."]
+
+[node name="Villanos" type="Node3D" parent="."]
+
+[node name="Checkpoints" type="Node3D" parent="."]
+
+[node name="Trampas" type="Node3D" parent="."]
+
+[node name="Mecanismos" type="Node3D" parent="."]
+
+[node name="Salida" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(6.0, -0.75, 0.0)
+tamano = Vector3(14.0, 1.5, 12.0)
+color = Color(0.97, 0.98, 1.0, 1.0)
+patron = 0
+
+[node name="Plataforma1" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(2.0, 0.0, 0.0)
+tamano = Vector3(2.0, 0.06, 12.0)
+color = Color(0.62, 0.86, 1.0, 1.0)
+patron = 1
+radio = 0.02
+
+[node name="Nacho1" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(9.5, 0.0, -3.2)
+
+[node name="Nacho2" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(9.5, 0.0, 3.2)
+
+[node name="Hielo1" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(23.0, -0.6, 0.0)
+tamano = Vector3(18.0, 1.2, 7.0)
+color = Color(1.0, 0.45, 0.7, 1.0)
+patron = 0
+resbaladiza = true
+
+[node name="Nacho3" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(17.0, 0.0, 2.0)
+
+[node name="Nacho4" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(23.0, 0.0, -2.0)
+
+[node name="Nacho5" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(29.0, 0.0, 2.0)
+
+[node name="Plataforma2" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(35.0, -0.75, 0.0)
+tamano = Vector3(6.0, 1.5, 8.0)
+color = Color(0.62, 0.86, 1.0, 1.0)
+patron = 0
+
+[node name="Checkpoint1" parent="Checkpoints" instance=ExtResource("PackedScene_3")]
+position = Vector3(35.0, 0.0, -3.2)
+
+[node name="Plataforma3" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(55.0, -0.75, 0.0)
+tamano = Vector3(30.0, 1.5, 6.0)
+color = Color(0.97, 0.98, 1.0, 1.0)
+patron = 0
+
+[node name="Carambano1" parent="Trampas" instance=ExtResource("PackedScene_4")]
+position = Vector3(46.0, 0.0, 0.0)
+altura = 6.0
+ancho = 6.0
+retardo = 0.35
+reaparece = 3.5
+
+[node name="Carambano2" parent="Trampas" instance=ExtResource("PackedScene_4")]
+position = Vector3(55.0, 0.0, 0.0)
+altura = 6.0
+ancho = 6.0
+retardo = 0.35
+reaparece = 3.5
+
+[node name="Carambano3" parent="Trampas" instance=ExtResource("PackedScene_4")]
+position = Vector3(64.0, 0.0, 0.0)
+altura = 6.0
+ancho = 6.0
+retardo = 0.35
+reaparece = 3.5
+
+[node name="Patrulla1" parent="Villanos" instance=ExtResource("PackedScene_5")]
+position = Vector3(50.5, 0.0, 0.0)
+tipo = 0
+eje = Vector3(0.0, 0.0, 1.0)
+distancia = 2.0
+speed = 2.2
+sentido_inicial = 1
+
+[node name="Patrulla2" parent="Villanos" instance=ExtResource("PackedScene_5")]
+position = Vector3(59.5, 0.0, 0.0)
+tipo = 0
+eje = Vector3(0.0, 0.0, 1.0)
+distancia = 2.0
+speed = 2.6
+sentido_inicial = -1
+
+[node name="Nacho6" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(43.0, 0.0, 2.0)
+
+[node name="Nacho7" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(50.5, 0.0, -2.2)
+
+[node name="Nacho8" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(59.5, 0.0, 2.2)
+
+[node name="Nacho9" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(67.5, 0.0, -2.0)
+
+[node name="Hielo2" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(76.0, -0.5, 3.0)
+tamano = Vector3(4.5, 1.0, 4.5)
+color = Color(1.0, 0.45, 0.7, 1.0)
+patron = 0
+resbaladiza = true
+
+[node name="Nacho10" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(76.0, 0.0, 3.0)
+
+[node name="Hielo3" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(82.0, 0.4, -3.0)
+tamano = Vector3(4.5, 1.0, 4.5)
+color = Color(1.0, 0.45, 0.7, 1.0)
+patron = 0
+resbaladiza = true
+
+[node name="Nacho11" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(82.0, 0.9, -3.0)
+
+[node name="Hielo4" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(88.0, 1.3, 3.0)
+tamano = Vector3(4.5, 1.0, 4.5)
+color = Color(1.0, 0.45, 0.7, 1.0)
+patron = 0
+resbaladiza = true
+
+[node name="Nacho12" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(88.0, 1.8, 3.0)
+
+[node name="Hielo5" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(94.0, 2.2, -3.0)
+tamano = Vector3(4.5, 1.0, 4.5)
+color = Color(1.0, 0.45, 0.7, 1.0)
+patron = 0
+resbaladiza = true
+
+[node name="Nacho13" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(94.0, 2.7, -3.0)
+
+[node name="Hielo6" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(100.0, 3.1, 3.0)
+tamano = Vector3(4.5, 1.0, 4.5)
+color = Color(1.0, 0.45, 0.7, 1.0)
+patron = 0
+resbaladiza = true
+
+[node name="Nacho14" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(100.0, 3.6, 3.0)
+
+[node name="Hielo7" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(88.0, 0.9, -7.5)
+tamano = Vector3(3.0, 1.0, 3.0)
+color = Color(1.0, 0.45, 0.7, 1.0)
+patron = 0
+resbaladiza = true
+
+[node name="Hielo8" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(93.0, 1.7, -8.5)
+tamano = Vector3(3.0, 1.0, 3.0)
+color = Color(1.0, 0.45, 0.7, 1.0)
+patron = 0
+resbaladiza = true
+
+[node name="Corona1" parent="Coleccionables" instance=ExtResource("PackedScene_6")]
+position = Vector3(93.0, 2.2, -8.5)
+
+[node name="Plataforma4" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(106.0, 2.85, 0.0)
+tamano = Vector3(6.0, 1.5, 8.0)
+color = Color(0.62, 0.86, 1.0, 1.0)
+patron = 0
+
+[node name="Checkpoint2" parent="Checkpoints" instance=ExtResource("PackedScene_3")]
+position = Vector3(106.0, 3.6, 3.2)
+
+[node name="Intermitente1" parent="Plataformas" instance=ExtResource("PackedScene_7")]
+position = Vector3(112.0, 3.3, 1.0)
+tamano = Vector3(3.6, 0.6, 3.6)
+periodo = 4.2
+fase = 0.0
+fraccion_visible = 0.7
+color = Color(0.72, 0.9, 1.0, 1.0)
+
+[node name="Intermitente2" parent="Plataformas" instance=ExtResource("PackedScene_7")]
+position = Vector3(116.0, 3.3, -1.0)
+tamano = Vector3(3.6, 0.6, 3.6)
+periodo = 4.2
+fase = 3.4
+fraccion_visible = 0.7
+color = Color(0.72, 0.9, 1.0, 1.0)
+
+[node name="Nacho15" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(116.0, 3.6, -1.0)
+
+[node name="Intermitente3" parent="Plataformas" instance=ExtResource("PackedScene_7")]
+position = Vector3(120.0, 3.3, 1.0)
+tamano = Vector3(3.6, 0.6, 3.6)
+periodo = 4.2
+fase = 2.6
+fraccion_visible = 0.7
+color = Color(0.72, 0.9, 1.0, 1.0)
+
+[node name="Intermitente4" parent="Plataformas" instance=ExtResource("PackedScene_7")]
+position = Vector3(124.0, 3.3, -1.0)
+tamano = Vector3(3.6, 0.6, 3.6)
+periodo = 4.2
+fase = 1.8
+fraccion_visible = 0.7
+color = Color(0.72, 0.9, 1.0, 1.0)
+
+[node name="Nacho16" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(124.0, 3.6, -1.0)
+
+[node name="Intermitente5" parent="Plataformas" instance=ExtResource("PackedScene_7")]
+position = Vector3(128.0, 3.3, 1.0)
+tamano = Vector3(3.6, 0.6, 3.6)
+periodo = 4.2
+fase = 1.0
+fraccion_visible = 0.7
+color = Color(0.72, 0.9, 1.0, 1.0)
+
+[node name="Intermitente6" parent="Plataformas" instance=ExtResource("PackedScene_7")]
+position = Vector3(132.0, 3.3, -1.0)
+tamano = Vector3(3.6, 0.6, 3.6)
+periodo = 4.2
+fase = 0.2
+fraccion_visible = 0.7
+color = Color(0.72, 0.9, 1.0, 1.0)
+
+[node name="Nacho17" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(132.0, 3.6, -1.0)
+
+[node name="Volador1" parent="Villanos" instance=ExtResource("PackedScene_5")]
+position = Vector3(122.0, 3.8, 0.0)
+tipo = 2
+eje = Vector3(1.0, 0.0, 0.0)
+distancia = 5.0
+speed = 2.2
+sentido_inicial = 1
+amplitud_vuelo = 0.8
+altura_vuelo = 2.4
+
+[node name="Plataforma5" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(137.0, 2.85, 0.0)
+tamano = Vector3(6.0, 1.5, 8.0)
+color = Color(0.97, 0.98, 1.0, 1.0)
+patron = 0
+
+[node name="Checkpoint3" parent="Checkpoints" instance=ExtResource("PackedScene_3")]
+position = Vector3(137.0, 3.6, -3.2)
+
+[node name="Nacho18" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(138.0, 3.6, 2.5)
+
+[node name="Plataforma6" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(158.0, 2.85, 0.0)
+tamano = Vector3(32.0, 1.5, 8.0)
+color = Color(0.97, 0.98, 1.0, 1.0)
+patron = 0
+
+[node name="Lanzador1" parent="Trampas" instance=ExtResource("PackedScene_8")]
+position = Vector3(148.0, 3.6, 6.5)
+tipo = 0
+intervalo = 2.4
+fase = 0.0
+velocidad = 11.0
+angulo = 20.0
+fuerza = 12.0
+alcance = 6.5
+
+[node name="Lanzador2" parent="Trampas" instance=ExtResource("PackedScene_8")]
+position = Vector3(156.0, 3.6, -6.5)
+tipo = 0
+intervalo = 2.4
+fase = 1.2
+velocidad = 11.0
+angulo = 20.0
+fuerza = 12.0
+alcance = 6.5
+rotation = Vector3(0.0, 3.141593, 0.0)
+
+[node name="Lanzador3" parent="Trampas" instance=ExtResource("PackedScene_8")]
+position = Vector3(164.0, 3.6, 6.5)
+tipo = 0
+intervalo = 2.0
+fase = 0.6
+velocidad = 11.0
+angulo = 20.0
+fuerza = 12.0
+alcance = 6.5
+
+[node name="Lanzador4" parent="Trampas" instance=ExtResource("PackedScene_8")]
+position = Vector3(170.0, 3.6, -6.5)
+tipo = 0
+intervalo = 2.0
+fase = 1.6
+velocidad = 11.0
+angulo = 20.0
+fuerza = 12.0
+alcance = 6.5
+rotation = Vector3(0.0, 3.141593, 0.0)
+
+[node name="Pinchos1" parent="Trampas" instance=ExtResource("PackedScene_9")]
+position = Vector3(159.0, 3.6, 0.0)
+columnas = 2
+filas = 4
+
+[node name="Nacho19" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(145.0, 3.6, 2.5)
+
+[node name="Nacho20" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(152.0, 3.6, -2.5)
+
+[node name="Nacho21" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(159.0, 3.6, 3.3)
+
+[node name="Nacho22" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(166.0, 3.6, -2.5)
+
+[node name="Nacho23" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(172.5, 3.6, 2.5)
+
+[node name="Hielo9" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(196.0, 2.85, 0.0)
+tamano = Vector3(36.0, 1.5, 16.0)
+color = Color(1.0, 0.45, 0.7, 1.0)
+patron = 0
+resbaladiza = true
+
+[node name="Checkpoint4" parent="Checkpoints" instance=ExtResource("PackedScene_3")]
+position = Vector3(181.0, 3.6, -6.5)
+
+[node name="Volador2" parent="Villanos" instance=ExtResource("PackedScene_5")]
+position = Vector3(188.0, 3.6, 4.0)
+tipo = 2
+eje = Vector3(0.0, 0.0, 1.0)
+distancia = 4.5
+speed = 2.4
+sentido_inicial = 1
+amplitud_vuelo = 0.9
+
+[node name="Volador3" parent="Villanos" instance=ExtResource("PackedScene_5")]
+position = Vector3(196.0, 3.6, -4.0)
+tipo = 2
+eje = Vector3(0.0, 0.0, 1.0)
+distancia = 4.5
+speed = 2.8
+sentido_inicial = -1
+amplitud_vuelo = 0.9
+
+[node name="Volador4" parent="Villanos" instance=ExtResource("PackedScene_5")]
+position = Vector3(204.0, 3.6, 4.0)
+tipo = 2
+eje = Vector3(0.0, 0.0, 1.0)
+distancia = 4.5
+speed = 2.4
+sentido_inicial = 1
+amplitud_vuelo = 0.9
+
+[node name="Perseguidor1" parent="Villanos" instance=ExtResource("PackedScene_5")]
+position = Vector3(196.0, 3.6, 0.0)
+tipo = 1
+eje = Vector3(1.0, 0.0, 0.0)
+distancia = 10.0
+speed = 2.0
+sentido_inicial = 1
+rango_persecucion = 9.0
+
+[node name="Corona2" parent="Coleccionables" instance=ExtResource("PackedScene_6")]
+position = Vector3(196.0, 3.6, 0.0)
+
+[node name="Pinchos2" parent="Trampas" instance=ExtResource("PackedScene_9")]
+position = Vector3(188.0, 3.6, -5.5)
+columnas = 3
+filas = 3
+
+[node name="Pinchos3" parent="Trampas" instance=ExtResource("PackedScene_9")]
+position = Vector3(204.0, 3.6, 5.5)
+columnas = 3
+filas = 3
+
+[node name="Nacho24" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(182.0, 3.6, 5.5)
+
+[node name="Nacho25" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(190.0, 3.6, 7.0)
+
+[node name="Nacho26" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(202.0, 3.6, -7.0)
+
+[node name="Nacho27" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(211.0, 3.6, 5.5)
+
+[node name="Nacho28" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(211.0, 3.6, -5.5)
+
+[node name="Hielo10" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(220.0, 4.5, 2.0)
+tamano = Vector3(4.2, 1.0, 4.2)
+color = Color(0.62, 0.86, 1.0, 1.0)
+patron = 0
+resbaladiza = true
+
+[node name="Plataforma7" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(225.0, 5.9, -2.0)
+tamano = Vector3(4.2, 1.0, 4.2)
+color = Color(0.62, 0.86, 1.0, 1.0)
+patron = 0
+
+[node name="Nacho29" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(225.0, 6.4, -2.0)
+
+[node name="Hielo11" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(230.0, 7.3, 2.0)
+tamano = Vector3(4.2, 1.0, 4.2)
+color = Color(0.62, 0.86, 1.0, 1.0)
+patron = 0
+resbaladiza = true
+
+[node name="Plataforma8" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(235.0, 8.7, -2.0)
+tamano = Vector3(4.2, 1.0, 4.2)
+color = Color(0.62, 0.86, 1.0, 1.0)
+patron = 0
+
+[node name="Nacho30" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(235.0, 9.2, -2.0)
+
+[node name="Hielo12" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(240.0, 10.1, 2.0)
+tamano = Vector3(4.2, 1.0, 4.2)
+color = Color(0.62, 0.86, 1.0, 1.0)
+patron = 0
+resbaladiza = true
+
+[node name="Plataforma9" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(245.0, 11.5, -2.0)
+tamano = Vector3(4.2, 1.0, 4.2)
+color = Color(0.62, 0.86, 1.0, 1.0)
+patron = 0
+
+[node name="Nacho31" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(245.0, 12.0, -2.0)
+
+[node name="Carambano4" parent="Trampas" instance=ExtResource("PackedScene_4")]
+position = Vector3(230.0, 7.8, 2.0)
+altura = 5.5
+ancho = 4.5
+retardo = 0.35
+reaparece = 3.5
+
+[node name="Carambano5" parent="Trampas" instance=ExtResource("PackedScene_4")]
+position = Vector3(240.0, 10.6, 2.0)
+altura = 5.5
+ancho = 4.5
+retardo = 0.35
+reaparece = 3.5
+
+[node name="Hielo13" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(230.0, 9.1, -7.5)
+tamano = Vector3(3.5, 1.0, 3.5)
+color = Color(1.0, 0.45, 0.7, 1.0)
+patron = 0
+resbaladiza = true
+
+[node name="Corona3" parent="Coleccionables" instance=ExtResource("PackedScene_6")]
+position = Vector3(230.0, 9.6, -7.5)
+
+[node name="Volador5" parent="Villanos" instance=ExtResource("PackedScene_5")]
+position = Vector3(237.5, 9.0, 0.0)
+tipo = 2
+eje = Vector3(1.0, 0.0, 0.0)
+distancia = 4.0
+speed = 1.8
+sentido_inicial = 1
+amplitud_vuelo = 1.0
+altura_vuelo = 2.6
+
+[node name="Llegada" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(256.0, 13.25, 0.0)
+tamano = Vector3(12.0, 1.5, 12.0)
+color = Color(0.97, 0.98, 1.0, 1.0)
+patron = 0
+
+[node name="Plataforma10" parent="Plataformas" instance=ExtResource("PackedScene_1")]
+position = Vector3(259.5, 14.0, 0.0)
+tamano = Vector3(2.0, 0.06, 12.0)
+color = Color(0.62, 0.86, 1.0, 1.0)
+patron = 1
+radio = 0.02
+
+[node name="Meta" parent="." instance=ExtResource("PackedScene_10")]
+position = Vector3(259.5, 14.0, 0.0)
+
+[node name="Nacho32" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(253.0, 14.0, -3.2)
+
+[node name="Nacho33" parent="Coleccionables" instance=ExtResource("PackedScene_2")]
+position = Vector3(253.0, 14.0, 3.2)
+
+[node name="Jugador" parent="." instance=ExtResource("PackedScene_11")]
+position = Vector3(4.5, 0.1, 0.0)
+
+[node name="Entorno" parent="." instance=ExtResource("PackedScene_12")]
+tema = 2
+desde_x = -40
+hasta_x = 300
+noche = false
+color_baba_a = Color(0.55, 0.8, 1.0, 1.0)
+color_baba_b = Color(0.22, 0.52, 0.9, 1.0)
+cielo_arriba = Color(0.35, 0.55, 0.9, 1.0)
+cielo_horizonte = Color(0.86, 0.94, 1.0, 1.0)
+suelo_abajo = Color(0.5, 0.7, 0.9, 1.0)
+suelo_horizonte = Color(0.85, 0.93, 1.0, 1.0)
+color_niebla = Color(0.86, 0.93, 1.0, 1.0)

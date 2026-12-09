@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ahuacaty Run</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm 14mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #1f2430; font-size: 10pt; line-height: 1.38;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  h1 { font-size: 26pt; margin: 0; color: #2b4a8c; letter-spacing: 0.2px; }
+  h2 {
+    font-size: 13.5pt; color: #2b4a8c; margin: 11pt 0 7pt;
+    padding-left: 9px; border-left: 5px solid #2b4a8c; line-height: 1.2;
+  }
+  h3 { font-size: 11pt; margin: 0 0 3pt; color: #2b4a8c; }
+  p { margin: 0 0 6pt; text-align: justify; }
+  ul { margin: 0 0 6pt 0; padding-left: 18px; }
+  li { margin-bottom: 2pt; text-align: justify; }
+  b, strong { color: #111; }
+  code { font-family: Menlo, Consolas, monospace; font-size: 8.8pt; }
+  .cabecera { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #2b4a8c; padding-bottom: 7pt; margin-bottom: 11pt; }
+  .cabecera .sub { color: #5b6475; font-size: 10pt; margin-top: 3pt; }
+  .cabecera .curso { text-align: right; color: #5b6475; font-size: 9.5pt; line-height: 1.35; white-space: nowrap; padding-left: 16pt; }
+  .ficha {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4pt 24pt;
+    background: #eef3fb; border-radius: 8px; padding: 8pt 13pt; margin-bottom: 8pt; font-size: 9.6pt;
+  }
+  .ficha span { color: #2b4a8c; font-weight: 600; }
+  table.controles { border-collapse: collapse; width: 100%; font-size: 10pt; }
+  table.controles td { padding: 4pt 9pt; border-bottom: 1px solid #dfe5ef; vertical-align: top; }
+  table.controles td:first-child { width: 42%; background: #f6f8fc; }
+  table.niveles { border-collapse: collapse; width: 100%; font-size: 9.2pt; margin-bottom: 6pt; }
+  table.niveles th { background: #2b4a8c; color: #fff; padding: 3pt 6pt; text-align: left; font-weight: 600; }
+  table.niveles td { padding: 2pt 6pt; border-bottom: 1px solid #dfe5ef; vertical-align: top; }
+  table.niveles td:nth-child(2), table.niveles td:nth-child(4) { white-space: nowrap; }
+  table.niveles tr:nth-child(even) td { background: #f6f8fc; }
+  kbd {
+    display: inline-block; font-family: Menlo, Consolas, monospace; font-size: 9pt;
+    background: #fff; border: 1px solid #b9c3d6; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; margin: 1px 1px;
+  }
+  .salto { page-break-before: always; }
+  .tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9pt; }
+  .tarjetas.dos { grid-template-columns: repeat(2, 1fr); }
+  .tarjeta { border: 1px solid #d8dfeb; border-radius: 8px; overflow: hidden; background: #fff; page-break-inside: avoid; }
+  .tarjeta img { display: block; width: 100%; height: 96px; object-fit: cover; object-position: 50% 42%; }
+  .tarjetas.dos .tarjeta img { height: 128px; }
+  .tarjeta .txt { padding: 5pt 7pt 6pt; font-size: 8.6pt; line-height: 1.34; }
+  .tarjeta .txt h3 { font-size: 9.6pt; margin-bottom: 2pt; }
+  .tarjeta .txt p { text-align: left; margin: 0; }
+  .heroe { display: grid; grid-template-columns: 1.1fr 1fr; gap: 12pt; align-items: stretch; margin-bottom: 10pt; page-break-inside: avoid; }
+  .heroe img { width: 100%; height: 100%; min-height: 190px; max-height: 250px; object-fit: cover; border-radius: 8px; border: 1px solid #d8dfeb; }
+  .heroe .txt { font-size: 9.8pt; }
+  .heroe .txt p, .heroe .txt li { text-align: left; }
+  .capturas { display: grid; grid-template-columns: 1fr 1fr; gap: 9pt 12pt; margin-bottom: 6pt; }
+  .capturas.tres { grid-template-columns: 1fr 1fr 1fr; gap: 7pt 9pt; }
+  .captura { page-break-inside: avoid; }
+  .captura img { width: 100%; border-radius: 6px; border: 1px solid #d8dfeb; display: block; }
+  .pie { font-size: 8.8pt; color: #4a5263; margin-top: 3pt; line-height: 1.35; }
+  .capturas.tres .pie { font-size: 8.2pt; margin-top: 2pt; }
+  .pie b { color: #2b4a8c; }
+  .mapa { margin-bottom: 8pt; page-break-inside: avoid; }
+  .mapa img { width: 100%; border-radius: 6px; border: 1px solid #d8dfeb; display: block; }
+  .nota { font-size: 9pt; color: #5b6475; }
+  .leyenda { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2pt 18pt; font-size: 9.3pt; margin: 4pt 0 8pt; }
+  .leyenda div { padding: 2pt 0; border-bottom: 1px dotted #d8dfeb; }
+  .leyenda b { color: #2b4a8c; }
+  .creditos { font-size: 8.8pt; color: #4a5263; background: #f6f8fc; border-radius: 6px; padding: 6pt 9pt; }
+  .creditos p { text-align: left; margin: 0 0 3pt; }
+</style>
+</head>
+<body>
+
+<!-- ====================== Página 1 ====================== -->
+<div class="cabecera">
+  <div>
+    <h1>Ahuacaty Run</h1>
+    <div class="sub">Juego de parkour 3D hecho en Godot 4.7 · «Esquiva y recoge», ahora en 3D</div>
+  </div>
+  <div class="curso">Creación de videojuegos<br>UTEC · Noviembre de 2026</div>
+</div>
+
+<div class="ficha">
+  <div><span>Nombre:</span> Erick Alexander Rangel Urbina</div>
+  <!--MATRICULA-->
+  <div><span>Motor:</span> Godot Engine 4.7 (GDScript, Forward+, Jolt Physics)</div>
+  <div><span>Personaje:</span> Ahuacaty, un Fall Guy aguacate modelado y animado en Blender</div>
+  <div><span>Villanos y objetos:</span> modelados con primitivas y mallas redondeadas generadas en Godot</div>
+  <div><span>Modos:</span> Carrera (5 niveles) · El piso de galletas · Fiebre de nachos · Multijugador en línea (hasta 8)</div>
+  <div><span>Audio:</span> 33 efectos sintetizados por código · 8 pistas de Kevin MacLeod (CC BY 4.0)</div>
+  <div><span>Tipo:</span> parkour / carrera de obstáculos y minijuegos (estilo Fall Guys)</div>
+</div>
+
+<h2>Objetivo del juego</h2>
+<p>El jugador controla a <b>Ahuacaty</b>, un Fall Guy disfrazado de aguacate. En el menú principal elige uno de tres modos.
+En <b>Carrera</b>, el modo principal, recorre cinco circuitos de parkour que flotan sobre un mar de baba: hay que
+<b>saltar de plataforma en plataforma</b>, <b>recoger la mayor cantidad de nachos y coronas</b> posible y <b>cruzar la portería de
+META</b>, esquivando a los ingredientes del guacamole que quieren atraparlo (tomates, chiles y limones), las trampas y, sobre
+todo, las caídas a la baba. Cada nivel tiene un tema y mecanismos propios: la pista de guacamole, la fiesta de postres,
+el congelador (hielo), la parrilla (fuego) y la gran final nocturna que lo mezcla todo. Los otros dos modos son minijuegos de un
+nivel: <b>El piso de galletas</b> (supervivencia sobre galletas que se desmoronan) y <b>Fiebre de nachos</b> (90 s contrarreloj con
+oleadas de chiles).</p>
+<ul>
+  <li><b>Puntos:</b> cada nacho vale 10 y cada corona 50 (173 nachos y 14 coronas en los cinco niveles). Las coronas están en
+  desvíos que exigen saltos más arriesgados.</li>
+  <li><b>Rangos (level up):</b> cada 100 puntos se sube de rango con recompensa: el rango 2 desbloquea el
+  <b>doble salto</b>, el rango 3 un <b>dash casi sin espera</b>, y cada rango da +10 % de velocidad.</li>
+  <li><b>Pisotón:</b> caer encima de un villano lo elimina y Ahuacaty rebota; tocarlo de lado es muerte.</li>
+  <li><b>Empujones:</b> barras, martillos, bumpers, donas, bolas de nieve y albóndigas no matan, pero lanzan al jugador por los
+  aires, así que es fácil acabar en la baba. Pinchos, carámbanos, llamaradas y la caída sí son muerte.</li>
+  <li><b>Plataformas:</b> fijas, móviles, frágiles, cintas que arrastran, discos que giran, <b>hielo</b> en el que se patina,
+  <b>intermitentes</b> que aparecen y desaparecen y <b>placas calientes</b> que disparan hacia arriba.</li>
+  <li><b>Checkpoints:</b> banderas que se ponen verdes al pasar. Al morir se reaparece en la última conservando
+  puntos, rango, coleccionables recogidos y villanos eliminados.</li>
+  <li><b>Meta:</b> al cruzar la portería llueve confeti, Ahuacaty celebra mientras la cámara lo rodea y aparece el menú
+  final con puntuación, tiempo, muertes y récords (guardados en disco). Desde ahí se pasa al siguiente nivel.</li>
+  <li><b>Estilo y ajustes:</b> todo redondeado e «inflable» como en Fall Guys, colores pastel, fuente Fredoka, cámara en tercera
+  persona y una pista de música por nivel. Desde el menú y la pausa se ajustan volúmenes, cámara, pantalla completa y calidad gráfica.</li>
+</ul>
+
+<h2>Controles</h2>
+<table class="controles">
+  <tr><td>Moverse (relativo a la cámara)</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> o flechas</td></tr>
+  <tr><td>Girar la cámara</td><td>Ratón (se captura al jugar; <kbd>Esc</kbd> lo libera con la pausa)</td></tr>
+  <tr><td>Saltar (doble salto con rango 2)</td><td><kbd>Espacio</kbd></td></tr>
+  <tr><td>Dash</td><td><kbd>Shift</kbd></td></tr>
+  <tr><td>Pausa</td><td><kbd>Esc</kbd> / <kbd>P</kbd></td></tr>
+</table>
+
+<!-- ====================== Página 2: personaje y villanos ====================== -->
+<h2 class="salto">Personaje: Ahuacaty</h2>
+<div class="heroe">
+  <img src="img/ficha_personaje.jpg" alt="Ahuacaty">
+  <div class="txt">
+    <p><b>Ahuacaty</b> es el Fall Guy del proyecto: un «bean» con disfraz de aguacate (cara verde, hueso café en la
+    barriga y hoja en la cabeza), modelado, texturizado y animado en Blender y exportado como <code>PERSONAJE 1.glb</code>
+    con las animaciones <b>Idle</b> y <b>WALK</b>. En Godot lo controla un <code>CharacterBody3D</code> con cápsula de colisión y una
+    cámara en tercera persona con <code>SpringArm3D</code> (no atraviesa paredes).</p>
+    <ul>
+      <li>Corre relativo a la cámara, con aceleración distinta en suelo, en el aire y sobre hielo (patina).</li>
+      <li>Salto con <i>coyote time</i> y <i>jump buffer</i>; la caída es más rápida que la subida.</li>
+      <li>Doble salto (rango 2) y dash (Shift) con anillo de onda en el suelo.</li>
+      <li><i>Squash &amp; stretch</i>: se estira al saltar, se aplasta al aterrizar, se inclina al correr y levanta polvo.</li>
+      <li>Rebote al pisotear villanos; voltereta cuando lo golpea una barra, un martillo o un proyectil.</li>
+      <li>Animación de muerte (gira, cae y se encoge) y de celebración en la meta.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Villanos: los ingredientes del guacamole</h2>
+<p class="nota">Los tres usan el mismo script (<code>villano.gd</code>) con un tipo distinto en el Inspector, que cambia el modelo y el
+comportamiento. Todos mueren de un pisotón desde arriba y matan si se tocan de lado. En «Fiebre de nachos» los chiles no
+matan: quitan 5 segundos y cortan la racha.</p>
+<div class="tarjetas">
+  <div class="tarjeta"><img src="img/ficha_villano_tomate.jpg" alt="Tomate patrullero">
+    <div class="txt"><h3>Tomate patrullero</h3><p>Camina de un lado a otro de su plataforma sin salirse: un rayo delante
+    de los pies detecta el borde y <code>is_on_wall()</code> las paredes. Hojas, patitas y cara enfadada hechas con esferas y cajas.</p></div></div>
+  <div class="tarjeta"><img src="img/ficha_villano_chile.jpg" alt="Chile perseguidor">
+    <div class="txt"><h3>Chile perseguidor</h3><p>Patrulla igual, pero si Ahuacaty se acerca a menos de 9 m y a su altura corre
+    hacia él casi al doble de velocidad echando fuego por detrás. No se tira por los bordes: espera en ellos.</p></div></div>
+  <div class="tarjeta"><img src="img/ficha_villano_limon.jpg" alt="Limón alado">
+    <div class="txt"><h3>Limón alado (volador)</h3><p>Flota subiendo y bajando mientras aletea, así que puede vigilar los
+    huecos entre plataformas frágiles, los discos y el lago helado. No le importan los bordes ni las paredes.</p></div></div>
+</div>
+
+<!-- ====================== Página 3: coleccionables y elementos ====================== -->
+<h2 class="salto">Coleccionables</h2>
+<div class="tarjetas dos">
+  <div class="tarjeta"><img src="img/ficha_coleccionable_nacho.jpg" alt="Nacho">
+    <div class="txt"><h3>Nacho · 10 puntos</h3><p>Triángulo dorado (prisma) con motitas tostadas que gira y flota. Al tocarlo suena,
+    hace «pop», suelta chispas y muestra un «+10» flotante. Hay entre 31 y 41 por nivel; el HUD lleva la cuenta (p. ej. 12 / 32).</p></div></div>
+  <div class="tarjeta"><img src="img/ficha_coleccionable_corona.jpg" alt="Corona">
+    <div class="txt"><h3>Corona · 50 puntos</h3><p>La corona de Fall Guys: aro dorado metálico con cinco puntas, gemas que brillan y cojín rojo.
+    Solo hay 2 o 3 por nivel, en desvíos con saltos arriesgados o vigiladas por los chiles. Una sola corona casi vale un rango.</p></div></div>
+</div>
+
+<h2>Elementos del circuito</h2>
+<div class="tarjetas">
+  <div class="tarjeta"><img src="img/ficha_checkpoint.jpg" alt="Checkpoint">
+    <div class="txt"><h3>Checkpoint</h3><p>Bandera gris que se pone verde con luz, confeti y sonido. Punto de reaparición al morir;
+    guarda puntos, rango, nachos recogidos y villanos eliminados. Hay 4 o 5 por nivel.</p></div></div>
+  <div class="tarjeta"><img src="img/ficha_meta.jpg" alt="Meta">
+    <div class="txt"><h3>Meta: la portería</h3><p>Dos pilares, travesaño rojo con el letrero META y banderines. Al cruzarla se para el
+    reloj, llueve confeti y tras la celebración aparece el menú de fin de nivel.</p></div></div>
+  <div class="tarjeta"><img src="img/ficha_pinchos.jpg" alt="Pinchos">
+    <div class="txt"><h3>Pinchos</h3><p>Rejilla de conos metálicos sobre una base. Tocarlos es muerte instantánea; se pasan saltando.
+    El número de columnas y filas se ajusta en el Inspector.</p></div></div>
+  <div class="tarjeta"><img src="img/ficha_barra_giratoria.jpg" alt="Barra giratoria">
+    <div class="txt"><h3>Barra giratoria</h3><p>Da vueltas a la altura de la cintura. Si toca al jugador lo empuja en la dirección del giro
+    (velocidad = ω × r) y un poco hacia arriba. Se puede saltar con buen timing.</p></div></div>
+  <div class="tarjeta"><img src="img/ficha_martillo.jpg" alt="Martillo pendular">
+    <div class="txt"><h3>Martillo pendular</h3><p>Cuelga de un marco y barre el camino de lado a lado. Golpea en la dirección del
+    vaivén; tres martillos con periodos y fases distintas custodian el puente estrecho del nivel 1.</p></div></div>
+  <div class="tarjeta"><img src="img/ficha_plataforma_movil.jpg" alt="Plataforma móvil">
+    <div class="txt"><h3>Plataforma móvil</h3><p>Va y viene entre dos puntos (horizontal o vertical) y transporta a Ahuacaty encima.
+    Una cruza un hueco de 8 m y otra hace de ascensor hasta la mitad alta del circuito.</p></div></div>
+  <div class="tarjeta"><img src="img/ficha_plataforma_fragil.jpg" alt="Plataforma frágil">
+    <div class="txt"><h3>Plataforma frágil</h3><p>Al pisarla tiembla, 0,65 s después se desmorona y desaparece, y vuelve a los 2,6 s.
+    Seis seguidas con limones volando entre ellas: no vale quedarse quieto.</p></div></div>
+  <div class="tarjeta"><img src="img/ficha_plataforma.jpg" alt="Plataforma">
+    <div class="txt"><h3>Plataformas y franjas</h3><p>Bloques de colores pastel generados desde su tamaño y color (script <code>@tool</code>).
+    La franja de cuadros marca la salida y la meta con un shader en coordenadas del mundo.</p></div></div>
+  <div class="tarjeta"><img src="img/jugando_salida.jpg" alt="Baba">
+    <div class="txt"><h3>La baba y el decorado</h3><p>Un plano ondulante con shader bajo todo el circuito, de un color por nivel (rosa, mora,
+    lago helado, salsa y violeta de noche): caer en ella es muerte. Alrededor, nubes, pilares inflables, globos y adornos del tema.</p></div></div>
+</div>
+
+
+<!-- ====================== Página 4: mecanismos del nivel 2 ====================== -->
+<h2 class="salto">Mecanismos del Nivel 2 · «La fiesta de postres»</h2>
+<p class="nota">Todos se construyen con mallas redondeadas en código y se ajustan desde el Inspector (tamaño, velocidad, fuerza,
+colores). Ninguno mata directamente: el peligro siempre es acabar en la baba.</p>
+<div class="tarjetas">
+  <div class="tarjeta"><img src="img/ficha_trampolin.jpg" alt="Trampolín">
+    <div class="txt"><h3>Trampolín</h3><p>Cama elástica que lanza a Ahuacaty hacia arriba (y le devuelve el doble salto). La lona se
+    hunde y rebota. Sirve para subir 5 m de un golpe: abre el nivel y forma la torre final.</p></div></div>
+  <div class="tarjeta"><img src="img/ficha_cinta.jpg" alt="Cinta transportadora">
+    <div class="txt"><h3>Cinta transportadora</h3><p>Arrastra a quien esté encima; las flechas del shader avanzan a la misma velocidad.
+    Tres seguidas: a favor, en contra (hay que correr, y un tomate patrulla encima) y a favor.</p></div></div>
+  <div class="tarjeta"><img src="img/ficha_bumper.jpg" alt="Bumper">
+    <div class="txt"><h3>Bumper</h3><p>Píldora inflable que rebota al jugador con fuerza al tocarla, como los topes de un pinball. Ocho
+    de ellos guardan la corona en el centro del campo; se aplastan y brillan al golpear.</p></div></div>
+  <div class="tarjeta"><img src="img/ficha_puertas.jpg" alt="Muro de puertas">
+    <div class="txt"><h3>Muro de puertas</h3><p>Inspirado en «Door Dash»: cinco puertas y solo dos son de cartón. Las falsas se rompen al
+    correr contra ellas; las sólidas te frenan con un empujón. El reparto cambia en cada intento.</p></div></div>
+  <div class="tarjeta"><img src="img/ficha_disco.jpg" alt="Disco giratorio">
+    <div class="txt"><h3>Disco giratorio</h3><p>Plataforma redonda de caramelo que da vueltas y arrastra a quien esté encima hacia el borde.
+    Tres discos sobre la baba, cada uno en sentido contrario, con limones volando entre ellos.</p></div></div>
+  <div class="tarjeta"><img src="img/ficha_ventilador.jpg" alt="Ventilador">
+    <div class="txt"><h3>Ventilador</h3><p>Turbina que sopla hacia arriba: dentro de la columna de aire Ahuacaty sube flotando y desde arriba
+    elige dónde caer. Uno sube al tramo alto; otro, a la isla de la segunda corona.</p></div></div>
+  <div class="tarjeta"><img src="img/n2_rodillo.jpg" alt="Horno de donas">
+    <div class="txt"><h3>El horno de donas</h3><p>Al fondo del pasillo un horno dispara donas gigantes que ruedan hacia el jugador por tres
+    carriles al azar. Tocar una te manda volando hacia atrás; se esquivan cambiando de carril.</p></div></div>
+  <div class="tarjeta"><img src="img/n2_torre.jpg" alt="Torre">
+    <div class="txt"><h3>La torre de trampolines</h3><p>Final vertical: dos trampolines encadenados suben de 11 a 21 m, con la tercera corona en
+    una isla que solo se alcanza con doble salto. Arriba, la portería.</p></div></div>
+  <div class="tarjeta"><img src="img/n2_salida.jpg" alt="Decorado">
+    <div class="txt"><h3>Tema postres</h3><p>Baba de mora, cielo lavanda y un decorado de piruletas, helados, donas gigantes, globos y
+    corazones. Las plataformas usan la paleta crema, fresa, uva, menta y chocolate.</p></div></div>
+</div>
+
+
+<!-- ====================== Página 5: mecanismos de los niveles 3, 4 y 5 ====================== -->
+<h2 class="salto">Mecanismos de los niveles 3, 4 y 5 · hielo, fuego y noche</h2>
+<p class="nota">Cada mecanismo es una escena con su script y se ajusta desde el Inspector (periodo, fase, fuerza, tamaño). Los ciclos
+avisan antes de actuar (parpadeo, chisporroteo, temblor) para que el jugador pueda leer el ritmo.</p>
+<div class="tarjetas">
+  <div class="tarjeta"><img src="img/ficha_hielo.jpg" alt="Hielo">
+    <div class="txt"><h3>Plataforma de hielo</h3><p>Bloque translúcido y brillante en el que Ahuacaty patina: cuesta arrancar y cuesta frenar
+    (aceleración 5,5 frente a 45 en suelo normal). Un rayo bajo los pies detecta el grupo «hielo». 13 en el nivel 3.</p></div></div>
+  <div class="tarjeta"><img src="img/ficha_carambano.jpg" alt="Carámbano">
+    <div class="txt"><h3>Carámbano («¡Hielazo!»)</h3><p>Pico de hielo que cuelga de un arco sobre el camino. Al pasar por debajo tiembla un
+    instante y cae; si acierta es muerte («¡Hielazo!»), si no se hace añicos y vuelve a crecer a los 3,5 s. Se pasa corriendo sin parar.</p></div></div>
+  <div class="tarjeta"><img src="img/ficha_intermitente.jpg" alt="Plataforma intermitente">
+    <div class="txt"><h3>Plataforma intermitente</h3><p>Aparece y desaparece por ciclos (sólida el 60 % del tiempo) y parpadea medio segundo
+    antes de irse. Varias con fases distintas forman un puente que hay que cruzar al ritmo.</p></div></div>
+  <div class="tarjeta"><img src="img/ficha_lanzador.jpg" alt="Cañón">
+    <div class="txt"><h3>Cañón de bolas de nieve / albóndigas</h3><p>Dispara proyectiles en parábola de un lado del camino al otro; rebotan una vez
+    y se deshacen. Si tocan a Ahuacaty lo empujan (no matan). Nieve en el congelador, albóndigas en la parrilla.</p></div></div>
+  <div class="tarjeta"><img src="img/ficha_placa.jpg" alt="Placa caliente">
+    <div class="txt"><h3>Placa caliente</h3><p>Plancha metálica que se calienta por ciclos: gris (fría), naranja parpadeante (aviso) y rojo al
+    blanco. Si estás encima cuando está caliente sales disparado hacia arriba. En la «escalera al cielo» eso es justo lo que se busca.</p></div></div>
+  <div class="tarjeta"><img src="img/ficha_llamarada.jpg" alt="Llamarada">
+    <div class="txt"><h3>Llamarada</h3><p>Quemador en el suelo que suelta una columna de fuego por ciclos; mientras arde, tocarla es muerte.
+    Un segundo antes chisporrotea y brilla. Siete en zigzag con fases escalonadas forman el pasillo del nivel 4.</p></div></div>
+  <div class="tarjeta"><img src="img/n3_nieve.jpg" alt="Congelador">
+    <div class="txt"><h3>Nivel 3 · El congelador</h3><p>Lago azul helado, cielo frío, icebergs, muñecos de nieve y cristales. Plataformas de nieve
+    y hielo, carámbanos, intermitentes y cañones de nieve; cinco limones vigilan el gran lago.</p></div></div>
+  <div class="tarjeta"><img src="img/n4_sarten.jpg" alt="Parrilla">
+    <div class="txt"><h3>Nivel 4 · La parrilla</h3><p>Baba de salsa, cielo anaranjado y decorado de pimientos, parrillas y botes de salsa. La
+    «sartén» es una arena con cinco placas, dos chiles y dos tomates alrededor de la corona.</p></div></div>
+  <div class="tarjeta"><img src="img/n5_meta.jpg" alt="Noche">
+    <div class="txt"><h3>Nivel 5 · La gran final (noche)</h3><p>Sol bajo azulado, cielo estrellado y fuegos artificiales que suben desde la baba y
+    explotan en esferas de chispas. Mezcla todos los mecanismos del juego y sube hasta 25 m.</p></div></div>
+</div>
+
+
+<!-- ====================== Página 6: menú y minijuegos ====================== -->
+<h2 class="salto">Menú principal, modos de juego y ajustes</h2>
+<div class="capturas tres">
+  <div class="captura"><img src="img/menu_modos.jpg" alt=""><div class="pie"><b>Menú de modos.</b> Cuatro tarjetas (Carrera, El piso de galletas,
+    Fiebre de nachos, Multijugador en línea) con su descripción y su récord; abajo, controles, créditos de la música, Ajustes y Salir.</div></div>
+  <div class="captura"><img src="img/menu_niveles.jpg" alt=""><div class="pie"><b>Selector de niveles.</b> En Carrera se elige cualquiera de los
+    cinco niveles; cada tarjeta muestra el nombre, un resumen de sus mecanismos y la mejor puntuación.</div></div>
+  <div class="captura"><img src="img/menu_ajustes.jpg" alt=""><div class="pie"><b>Ajustes.</b> Música, efectos, sensibilidad e inversión de la cámara,
+    pantalla completa, calidad gráfica y borrado de récords; también se abre desde la pausa.</div></div>
+</div>
+<p>La navegación la lleva el autoload <code>Partida</code>, que guarda el catálogo de niveles y modos (nombre, escena, color,
+descripción) y a dónde volver al terminar. El menú principal es la escena inicial; desde el fin de un nivel se puede pasar al
+siguiente o volver al menú. Los minijuegos heredan de <code>minijuego.gd</code> (HUD, pausa, música y menú final con récord) y
+solo rellenan su lógica. Los ajustes viven en el autoload <code>Ajustes</code> (<code>user://ajustes.cfg</code>): los volúmenes
+van por dos buses de audio («Musica» y «Efectos»), la calidad gráfica fija la altura máxima del render 3D (nativa, 1440p o
+1080p) y la sensibilidad e inversión las lee el jugador al mover el ratón.</p>
+
+<h2>Minijuego 1 · «El piso de galletas»</h2>
+<p>Como «Hex-A-Gone» de Fall Guys: tres pisos de galletas hexagonales flotando sobre la baba. Cada galleta que se pisa se
+desmorona medio segundo después y no vuelve; cuando se acaba el suelo se cae al piso de abajo y, del último, a la baba.
+Gana quien <b>más tiempo aguante</b> (el récord es el tiempo más largo). Para animar la cosa caen galletas al azar y hay 17
+nachos repartidos que suman puntos. Música: «Fluffing a Duck».</p>
+<div class="capturas tres">
+  <div class="captura"><img src="img/galletas_inicio.jpg" alt=""><div class="pie"><b>Piso 1.</b> 91 galletas por piso; el HUD cuenta las que quedan.</div></div>
+  <div class="captura"><img src="img/galletas_piso2.jpg" alt=""><div class="pie"><b>Piso 2.</b> Al caer del primero se sigue en el de abajo, más oscuro.</div></div>
+  <div class="captura"><img src="img/galletas_final.jpg" alt=""><div class="pie"><b>Fin.</b> Tiempo aguantado, nachos, puntos y récord.</div></div>
+</div>
+
+<h2>Minijuego 2 · «Fiebre de nachos»</h2>
+<p>Arena redonda de 13 m de radio donde van apareciendo nachos (ocho a la vez) y, de vez en cuando, una corona. Hay
+<b>90 segundos</b> para recoger todos los que se pueda; cada 20 segundos entra una oleada más de chiles perseguidores. Si un chile
+atrapa a Ahuacaty no lo mata: le quita 5 segundos y le corta la racha. Puntúan los nachos (10), las coronas (50) y la mejor
+racha. Música: «Run Amok».</p>
+<div class="capturas">
+  <div class="captura"><img src="img/fiebre_jugando.jpg" alt=""><div class="pie"><b>Jugando.</b> Racha y reloj en el HUD; macarons gigantes de decorado y el primer chile en la pista.</div></div>
+  <div class="captura"><img src="img/fiebre_final.jpg" alt=""><div class="pie"><b>Fin de la partida.</b> Puntos, nachos, coronas y mejor racha frente al récord.</div></div>
+</div>
+
+
+<!-- ====================== Multijugador y distribución ====================== -->
+<h2 class="salto">Multijugador en línea · carreras con amigos</h2>
+<p>Hasta <b>ocho jugadores</b> corren el mismo nivel de Carrera a la vez. Cada uno ve a los demás como <b>fantasmas</b>: el
+modelo de Ahuacaty teñido del color de cada jugador, con su nombre encima, que corre, salta y desaparece cuando ese jugador
+muere. Gana quien cruza la META primero y al final sale la tabla con el orden de llegada, los tiempos y los puntos de todos.
+Se entra desde el menú principal: <i>Crear sala</i> abre una sala en la propia computadora (con clave opcional y, si se quiere,
+abierta a la red local) y <i>Conectar</i> entra a un servidor dedicado escribiendo su dirección (<code>IP:7777</code>). El primero
+que entra es el <b>anfitrión</b>: elige el nivel y pulsa <i>Empezar carrera</i>; cuando todos han cargado, el servidor da la
+salida a la vez con una cuenta atrás de tres segundos.</p>
+<div class="capturas tres">
+  <div class="captura"><img src="img/lobby.jpg" alt=""><div class="pie"><b>Lobby.</b> Jugadores con su color, quién es el anfitrión, nivel elegido
+    y botones de empezar o salir. Una clave equivocada o una versión distinta del juego se rechazan al entrar.</div></div>
+  <div class="captura"><img src="img/online_cuenta.jpg" alt=""><div class="pie"><b>Salida sincronizada.</b> «Esperando a los demás…» mientras cargan;
+    después la cuenta atrás y todos arrancan congelados en la misma línea.</div></div>
+  <div class="captura"><img src="img/online_fantasma.jpg" alt=""><div class="pie"><b>Fantasma del rival.</b> Posición y giro interpolados a partir de
+    20 paquetes por segundo; su nombre flota encima y se oculta mientras está muerto.</div></div>
+</div>
+<div class="heroe">
+  <img src="img/online_resultados.jpg" alt="">
+  <div class="txt">
+    <p><b>Cómo funciona.</b> El servidor <b>no simula el juego</b>: cada cliente corre su nivel completo (física, villanos,
+    mecanismos) como en un jugador y solo manda su posición, su giro y un par de bits de estado (caminando, muerto, celebrando)
+    por UDP sin fiabilidad; el servidor los reenvía a los demás y lleva lo que sí tiene que ser único: la lista de la sala, el
+    nivel elegido, la salida simultánea y el <b>orden de llegada</b> (el puesto lo decide el momento en que el servidor recibe
+    cada llegada, no el reloj de cada cliente). Un solo script, <code>red.gd</code>, hace de servidor o de cliente; una sala
+    local es un segundo servidor en el mismo proceso, y así montan también las pruebas automáticas una carrera entera sin red.</p>
+    <p><b>Seguro por defecto.</b> El servidor escucha solo en la propia máquina salvo que se le pida abrirse (<code>escuchar=*</code>
+    o la casilla del lobby); la clave de la sala es opcional, la versión del protocolo obligatoria, los nombres se sanean y
+    acotan, y quien entra con la carrera empezada solo mira.</p>
+  </div>
+</div>
+<h3>Versión descargable y servidor en AWS</h3>
+<p><code>herramientas/exportar.sh</code> genera el juego listo para repartir sin Godot: <b>macOS</b> (DMG universal para Intel y
+Apple Silicon, firmado ad hoc o con Developer ID y notarización si se tiene certificado), <b>Windows</b> (un solo <code>.exe</code>
+con los datos dentro) y <b>Linux</b>, más el <b>servidor dedicado</b> para Linux arm64 y x86_64, exportado en el modo «servidor»
+de Godot (sin texturas, mallas ni sonidos: 55 MB, sin GPU). Para jugar desde cualquier lugar, <code>aws/servidor.yaml</code> levanta
+en AWS una instancia EC2 Graviton pequeña (<code>t4g.micro</code>, unos 6 USD al mes encendida las 24 h, nada si se apaga entre
+partidas) con IP fija, el servidor como servicio del sistema y un único puerto abierto: el UDP del juego, desde las direcciones
+que decida quien despliega. No hay SSH (se administra con SSM Session Manager), la clave de la sala viaja cifrada por Parameter
+Store y el proceso corre como un usuario sin privilegios; <code>aws/desplegar.sh</code> lo hace todo desde la terminal.</p>
+
+
+<!-- ====================== Página 7: capturas nivel 1 ====================== -->
+<h2 class="salto">Capturas · Nivel 1 «La pista de guacamole»</h2>
+<div class="capturas tres">
+  <div class="captura"><img src="img/jugando_salida.jpg" alt=""><div class="pie"><b>Salida.</b> HUD con puntos, rango, nachos, coronas y tiempo.</div></div>
+  <div class="captura"><img src="img/level_up.jpg" alt=""><div class="pie"><b>Level up.</b> Rango 2: doble salto (cada 100 puntos).</div></div>
+  <div class="captura"><img src="img/checkpoint.jpg" alt=""><div class="pie"><b>Checkpoint.</b> La bandera se pone verde con confeti.</div></div>
+  <div class="captura"><img src="img/tramo_tomates.jpg" alt=""><div class="pie"><b>Tomates.</b> Dos patrulleros y la fila de pinchos.</div></div>
+  <div class="captura"><img src="img/tramo_barras.jpg" alt=""><div class="pie"><b>Barras giratorias.</b> Giran en sentidos opuestos.</div></div>
+  <div class="captura"><img src="img/tramo_moviles.jpg" alt=""><div class="pie"><b>Plataformas móviles.</b> Una cruza el hueco; el ascensor sube.</div></div>
+  <div class="captura"><img src="img/tramo_martillos.jpg" alt=""><div class="pie"><b>Puente de los martillos.</b> Tres péndulos desfasados.</div></div>
+  <div class="captura"><img src="img/tramo_chiles.jpg" alt=""><div class="pie"><b>Arena de los chiles.</b> Dos perseguidores y la corona.</div></div>
+  <div class="captura"><img src="img/tramo_fragiles.jpg" alt=""><div class="pie"><b>Plataformas frágiles.</b> Seis seguidas con limones.</div></div>
+  <div class="captura"><img src="img/tramo_ascenso.jpg" alt=""><div class="pie"><b>Ascenso final.</b> Escalones hasta la meta y la corona 3.</div></div>
+  <div class="captura"><img src="img/tramo_meta.jpg" alt=""><div class="pie"><b>Meta.</b> La portería al final de la plataforma de llegada.</div></div>
+  <div class="captura"><img src="img/pausa.jpg" alt=""><div class="pie"><b>Pausa</b> (Esc/P): continuar, reiniciar, ajustes, menú o salir.</div></div>
+  <div class="captura"><img src="img/derrota.jpg" alt=""><div class="pie"><b>Derrota.</b> Pinchos: vuelta al checkpoint con fundido.</div></div>
+  <div class="captura"><img src="img/meta_celebracion.jpg" alt=""><div class="pie"><b>Celebración.</b> Confeti mientras la cámara rodea a Ahuacaty.</div></div>
+  <div class="captura"><img src="img/menu_final.jpg" alt=""><div class="pie"><b>Menú final.</b> Puntuación, tiempo, muertes, récords y «Siguiente nivel».</div></div>
+</div>
+
+<!-- ====================== Página 8: capturas nivel 2 ====================== -->
+<h2 class="salto">Capturas · Nivel 2 «La fiesta de postres»</h2>
+<div class="capturas tres">
+  <div class="captura"><img src="img/n2_salida.jpg" alt=""><div class="pie"><b>Salida.</b> La franja de cuadros y el trampolín; al fondo, cintas y bumpers.</div></div>
+  <div class="captura"><img src="img/n2_trampolin.jpg" alt=""><div class="pie"><b>Trampolín.</b> Sube 5 m de un golpe hasta el checkpoint 1.</div></div>
+  <div class="captura"><img src="img/n2_cintas.jpg" alt=""><div class="pie"><b>Cintas.</b> Las flechas marcan el sentido; la del medio va en contra.</div></div>
+  <div class="captura"><img src="img/n2_bumpers.jpg" alt=""><div class="pie"><b>Campo de bumpers.</b> Ocho rebotadores y la corona en el centro.</div></div>
+  <div class="captura"><img src="img/n2_puertas.jpg" alt=""><div class="pie"><b>Muro de puertas.</b> Una de cartón se rompe al correr contra ella.</div></div>
+  <div class="captura"><img src="img/n2_discos.jpg" alt=""><div class="pie"><b>Discos giratorios.</b> Tres discos de caramelo y limones entre ellos.</div></div>
+  <div class="captura"><img src="img/n2_ventilador.jpg" alt=""><div class="pie"><b>Ventilador.</b> La turbina y su columna de aire.</div></div>
+  <div class="captura"><img src="img/n2_ventilador_vuelo.jpg" alt=""><div class="pie"><b>Vuelo.</b> Ahuacaty flota hacia la plataforma de 11 m.</div></div>
+  <div class="captura"><img src="img/n2_rodillo.jpg" alt=""><div class="pie"><b>Horno de donas.</b> Las donas ruedan por tres carriles.</div></div>
+  <div class="captura"><img src="img/n2_caos.jpg" alt=""><div class="pie"><b>Pasillo del caos.</b> Dos chiles, un martillo y dos pinchos.</div></div>
+  <div class="captura"><img src="img/n2_torre.jpg" alt=""><div class="pie"><b>La torre.</b> Trampolines encadenados hasta los 21 m.</div></div>
+  <div class="captura"><img src="img/n2_meta.jpg" alt=""><div class="pie"><b>Meta.</b> La portería en lo alto de la torre.</div></div>
+</div>
+
+<!-- ====================== Página 9: capturas niveles 3 y 4 ====================== -->
+<h2 class="salto">Capturas · Nivel 3 «El congelador»</h2>
+<div class="capturas tres">
+  <div class="captura"><img src="img/n3_salida.jpg" alt=""><div class="pie"><b>Salida.</b> Nieve, icebergs y el rótulo del nivel.</div></div>
+  <div class="captura"><img src="img/n3_hielo.jpg" alt=""><div class="pie"><b>Primera pista de hielo.</b> Ancha, para aprender a patinar.</div></div>
+  <div class="captura"><img src="img/n3_carambanos.jpg" alt=""><div class="pie"><b>Carámbanos.</b> Tres arcos sobre el camino y dos tomates.</div></div>
+  <div class="captura"><img src="img/n3_intermitentes.jpg" alt=""><div class="pie"><b>Puente intermitente.</b> Plataformas que van y vienen al ritmo.</div></div>
+  <div class="captura"><img src="img/n3_lago.jpg" alt=""><div class="pie"><b>El lago helado.</b> Pinchos, un chile y limones sobre el hielo.</div></div>
+  <div class="captura"><img src="img/n3_subida.jpg" alt=""><div class="pie"><b>La subida.</b> Escalones de hielo con carámbanos hasta los 14 m.</div></div>
+</div>
+
+<h2>Capturas · Nivel 4 «La parrilla»</h2>
+<div class="capturas tres">
+  <div class="captura"><img src="img/n4_salida.jpg" alt=""><div class="pie"><b>Salida.</b> Baba de salsa y decorado de cocina.</div></div>
+  <div class="captura"><img src="img/n4_placas.jpg" alt=""><div class="pie"><b>Placas calientes.</b> Se cruzan cuando están grises (frías).</div></div>
+  <div class="captura"><img src="img/n4_llamaradas.jpg" alt=""><div class="pie"><b>Pasillo de llamaradas.</b> Siete quemadores en zigzag.</div></div>
+  <div class="captura"><img src="img/n4_cintas.jpg" alt=""><div class="pie"><b>Cintas rápidas.</b> Con cañones de albóndigas a los lados.</div></div>
+  <div class="captura"><img src="img/n4_puente.jpg" alt=""><div class="pie"><b>Hacia el puente.</b> Escalones con llamaradas y el puente de albóndigas.</div></div>
+  <div class="captura"><img src="img/n4_subida.jpg" alt=""><div class="pie"><b>Placas al cielo.</b> Cada placa dispara a la siguiente, hasta los 17 m.</div></div>
+</div>
+
+<!-- ====================== Página 10: capturas nivel 5 y aspectos técnicos ====================== -->
+<h2 class="salto">Capturas · Nivel 5 «La gran final»</h2>
+<div class="capturas tres">
+  <div class="captura"><img src="img/n5_salida.jpg" alt=""><div class="pie"><b>Salida nocturna.</b> Franja dorada, barras giratorias y bumpers.</div></div>
+  <div class="captura"><img src="img/n5_hielo.jpg" alt=""><div class="pie"><b>Hielo e intermitentes.</b> Patinar y cruzar al ritmo.</div></div>
+  <div class="captura"><img src="img/n5_placas.jpg" alt=""><div class="pie"><b>Placas y llamaradas.</b> El tramo de fuego, ahora de noche.</div></div>
+  <div class="captura"><img src="img/n5_puertas.jpg" alt=""><div class="pie"><b>Puertas y martillos.</b> El muro de puertas antes de los péndulos.</div></div>
+  <div class="captura"><img src="img/n5_torre.jpg" alt=""><div class="pie"><b>La torre final.</b> Trampolín, ventilador y la isla de la corona.</div></div>
+  <div class="captura"><img src="img/n5_meta.jpg" alt=""><div class="pie"><b>Meta a 25 m.</b> La portería bajo las estrellas y los fuegos artificiales.</div></div>
+</div>
+
+<h2>Cómo está hecho</h2>
+<table class="niveles">
+  <tr><th>Nivel</th><th>Nachos · coronas (máx.)</th><th>Villanos</th><th>Recorrido</th><th>Mecanismos propios</th></tr>
+  <tr><td>1 La pista de guacamole</td><td>32 · 3 (470)</td><td>2 tomates, 2 chiles, 3 limones</td><td>250 m, sube 12 m</td><td>pinchos, barras, martillos, móviles, frágiles</td></tr>
+  <tr><td>2 La fiesta de postres</td><td>41 · 3 (560)</td><td>1 tomate, 2 chiles, 2 limones</td><td>270 m, sube 21 m</td><td>trampolines, cintas, bumpers, puertas, discos, ventiladores, horno de donas</td></tr>
+  <tr><td>3 El congelador (hielo)</td><td>33 · 3 (480)</td><td>2 tomates, 1 chile, 5 limones</td><td>260 m, sube 14 m</td><td>13 hielos, 5 carámbanos, 6 intermitentes, 4 cañones de nieve</td></tr>
+  <tr><td>4 La parrilla (fuego)</td><td>36 · 2 (460)</td><td>3 tomates, 2 chiles, 1 limón</td><td>260 m, sube 17 m</td><td>13 placas, 10 llamaradas, 5 cañones de albóndigas, cintas rápidas</td></tr>
+  <tr><td>5 La gran final (noche)</td><td>31 · 3 (460)</td><td>3 tomates, 2 chiles, 2 limones</td><td>300 m, sube 25 m</td><td>todo lo anterior y fuegos artificiales</td></tr>
+</table>
+<ul>
+  <li><b>Niveles generados por código:</b> cada circuito es un script de Python (<code>herramientas/nivelN.py</code>) que coloca
+  plataformas, trampas, villanos y coleccionables con coordenadas y escribe la escena <code>.tscn</code>. Cambiar un número y
+  volver a ejecutarlo regenera el nivel; todo sigue siendo editable en el editor de Godot.</li>
+  <li><b>Modelado en código:</b> villanos, coleccionables y mecanismos se construyen con primitivas y con mallas de aristas
+  redondeadas (<code>mallas.gd</code>) combinadas en una sola malla por objeto para que el renderizado sea barato.</li>
+  <li><b>Rendimiento:</b> en una pantalla 5K el juego pasó de 43 a más de 100 fps limitando el render 3D a 1440 píxeles de alto
+  (autoload <code>Graficos</code>), con MSAA 2x, sin SSAO y con el brillo (glow) a resolución reducida.</li>
+  <li><b>Pruebas automáticas:</b> la escena <code>capturas/capturas.tscn</code> recorre el menú, los ajustes, los cinco niveles,
+  los dos minijuegos y una carrera en línea completa (servidor y dos clientes en el mismo proceso: clave rechazada, lobby,
+  salida sincronizada, fantasma, orden de llegada), comprueba 117 comportamientos y de paso genera todas las imágenes de este
+  informe; los mapas se renderizan desde la escena real con una cámara ortográfica.</li>
+  <li><b>Multijugador «de fantasmas»:</b> el servidor solo reenvía posiciones y decide el orden de llegada; el juego de un jugador
+  no cambia y el servidor dedicado (Linux, sin gráficos) cabe en la instancia más pequeña de AWS.</li>
+</ul>
+<div class="creditos">
+  <p><b>Música:</b> «Monkeys Spinning Monkeys» (menú), «Funk Game Loop», «Groove Grove», «Pixelland», «Disco Medusae» y «Wallpaper»
+  (niveles 1 a 5), «Fluffing a Duck» (El piso de galletas) y «Run Amok» (Fiebre de nachos), de Kevin MacLeod (incompetech.com),
+  licencia CC BY 4.0. Efectos de sonido sintetizados por código (<code>herramientas/sonidos.py</code>). Fuente Fredoka (OFL).</p>
+</div>
+
+
+<!-- ====================== Mapas ====================== -->
+<h2 class="salto">Mapa del nivel 1 · «La pista de guacamole»</h2>
+<p>32 nachos y 3 coronas (máx. 470 puntos), 7 villanos (2 tomates, 2 chiles, 3 limones), 4 checkpoints, 3 trampas de pinchos,
+2 barras giratorias, 3 martillos, 2 plataformas móviles y 6 frágiles. El circuito avanza en línea recta unos 250 m y sube
+de 0 a 12 m de altura en tres escalones (tramos 4 y 9). Mapas renderizados desde la escena del proyecto con una cámara
+cenital ortográfica (posiciones reales de cada objeto).</p>
+<div class="mapa"><img src="img/mapa_isometrico.jpg" alt=""><div class="pie"><b>Vista general</b> (isométrica), de izquierda (salida) a derecha (meta).</div></div>
+<div class="mapa"><img src="img/mapa_fila1.jpg" alt=""><div class="pie"><b>Tramos 1–5</b> (x 0–128 m): salida, islas, tomates y pinchos, barras giratorias, plataformas móviles y ascensor.</div></div>
+<div class="mapa"><img src="img/mapa_fila2.jpg" alt=""><div class="pie"><b>Tramos 6–10</b> (x 128–256 m): martillos, arena de los chiles, plataformas frágiles, ascenso y meta.</div></div>
+<div class="leyenda">
+  <div><b>1 Salida</b> · plataforma ancha con la franja de cuadros y 2 nachos</div>
+  <div><b>2 Islas</b> · cuatro saltos que van subiendo; desvío a la derecha con la corona 1</div>
+  <div><b>3 Tomates</b> · checkpoint 1, dos patrulleros y una fila de pinchos de lado a lado</div>
+  <div><b>4 Barras</b> · dos barras giratorias en sentidos opuestos</div>
+  <div><b>5 Móviles</b> · plataforma que cruza el hueco, isla y ascensor; checkpoint 2 arriba</div>
+  <div><b>6 Martillos</b> · puente estrecho con tres péndulos desfasados</div>
+  <div><b>7 Chiles</b> · checkpoint 3, dos perseguidores, dos pinchos y la corona 2 en el centro</div>
+  <div><b>8 Frágiles</b> · seis plataformas que se desmoronan y dos limones; checkpoint 4</div>
+  <div><b>9 Ascenso</b> · escalones hasta 11 m, un limón y la isla de la corona 3</div>
+  <div><b>10 Meta</b> · plataforma de llegada con la franja de cuadros y la portería</div>
+</div>
+
+
+<h2 class="salto">Mapa del nivel 2 · «La fiesta de postres»</h2>
+<p>41 nachos y 3 coronas (máx. 560 puntos), 5 villanos (1 tomate, 2 chiles, 2 limones), 5 checkpoints, 3 trampolines, 3 cintas,
+8 bumpers, 1 muro de 5 puertas, 3 discos giratorios, 2 ventiladores, el horno de donas, 1 martillo y 2 trampas de pinchos.
+Unos 270 m de recorrido que suben de 0 a 21 m en cuatro saltos de altura (trampolín, ventilador y la torre final).</p>
+<div class="mapa"><img src="img/mapa2_isometrico.jpg" alt=""><div class="pie"><b>Vista general</b> (isométrica), de izquierda (salida) a derecha (meta).</div></div>
+<div class="mapa"><img src="img/mapa2_fila1.jpg" alt=""><div class="pie"><b>Tramos 1–6</b> (x 0–142 m): salida y trampolín, cintas, bumpers, muro de puertas y discos.</div></div>
+<div class="mapa"><img src="img/mapa2_fila2.jpg" alt=""><div class="pie"><b>Tramos 7–11</b> (x 142–284 m): ventiladores, horno de donas, pasillo del caos, torre de trampolines y meta.</div></div>
+<div class="leyenda">
+  <div><b>1 Salida</b> · franja de cuadros y 2 nachos</div>
+  <div><b>2 Trampolín</b> · lanza a la plataforma de 5 m; checkpoint 1</div>
+  <div><b>3 Cintas</b> · a favor, en contra con un tomate, a favor</div>
+  <div><b>4 Bumpers</b> · ocho rebotadores y la corona 1; checkpoint 2</div>
+  <div><b>5 Puertas</b> · muro de cinco puertas, dos de cartón</div>
+  <div><b>6 Discos</b> · tres discos giratorios con dos limones; checkpoint 3</div>
+  <div><b>7 Ventiladores</b> · subida a 11 m y desvío a la corona 2 (16 m); checkpoint 4</div>
+  <div><b>8 Donas</b> · pasillo de 38 m con el horno al fondo; checkpoint 5</div>
+  <div><b>9 Caos</b> · dos chiles, un martillo y dos pinchos</div>
+  <div><b>10 Torre</b> · dos trampolines (11 → 16 → 21 m) y la corona 3</div>
+  <div><b>11 Meta</b> · plataforma de llegada y portería a 21 m</div>
+</div>
+
+
+<h2 class="salto">Mapa del nivel 3 · «El congelador»</h2>
+<p>33 nachos y 3 coronas (máx. 480 puntos), 8 villanos (2 tomates, 1 chile, 5 limones), 4 checkpoints, 13 plataformas de hielo,
+5 carámbanos, 6 plataformas intermitentes, 4 cañones de bolas de nieve y 3 trampas de pinchos. Unos 260 m que suben de 0 a 14 m:
+un primer escalón en las islas en zigzag (3,6 m) y la subida final de hielo con carámbanos.</p>
+<div class="mapa"><img src="img/mapa3_isometrico.jpg" alt=""><div class="pie"><b>Vista general</b> (isométrica), de izquierda (salida) a derecha (meta).</div></div>
+<div class="mapa"><img src="img/mapa3_fila1.jpg" alt=""><div class="pie"><b>Tramos 1–4</b> (x 0–136 m): salida, primera pista de hielo, carámbanos, islas en zigzag y puente intermitente.</div></div>
+<div class="mapa"><img src="img/mapa3_fila2.jpg" alt=""><div class="pie"><b>Tramos 5–9</b> (x 136–272 m): pasillo de las bolas de nieve, lago helado, subida y meta.</div></div>
+<div class="leyenda">
+  <div><b>1 Salida</b> · plataforma de nieve con la franja de cuadros y 2 nachos</div>
+  <div><b>2 Hielo</b> · pista ancha para aprender a patinar; checkpoint 1</div>
+  <div><b>3 Carámbanos</b> · tres arcos con carámbano y dos tomates que cruzan el camino</div>
+  <div><b>4 Islas</b> · islas de hielo en zigzag que suben hasta 3,6 m; desvío con la corona 1; checkpoint 2 al final</div>
+  <div><b>5 Intermitentes</b> · puente de seis plataformas que aparecen y desaparecen, con un limón; checkpoint 3</div>
+  <div><b>6 Nieve</b> · pasillo con cuatro cañones de bolas de nieve cruzados y una trampa de pinchos</div>
+  <div><b>7 Lago</b> · checkpoint 4; gran lago helado con tres limones, un chile, dos trampas de pinchos y la corona 2</div>
+  <div><b>8 Subida</b> · escalones de hielo con dos carámbanos y un limón hasta los 14 m; la corona 3 en una repisa</div>
+  <div><b>9 Meta</b> · plataforma de llegada y portería a 14 m</div>
+</div>
+
+
+<h2 class="salto">Mapa del nivel 4 · «La parrilla»</h2>
+<p>36 nachos y 2 coronas (máx. 460 puntos), 6 villanos (3 tomates, 2 chiles, 1 limón), 4 checkpoints, 13 placas calientes,
+10 llamaradas, 5 cañones de albóndigas, 3 cintas rápidas, 1 trampolín y 1 martillo. Unos 260 m que suben de 0 a 17 m: el trampolín
+y los escalones de llamaradas suben a 8 m y la escalera de placas dispara al jugador hasta la meta.</p>
+<div class="mapa"><img src="img/mapa4_isometrico.jpg" alt=""><div class="pie"><b>Vista general</b> (isométrica), de izquierda (salida) a derecha (meta).</div></div>
+<div class="mapa"><img src="img/mapa4_fila1.jpg" alt=""><div class="pie"><b>Tramos 1–4</b> (x 0–136 m): salida, fila de placas, pasillo de llamaradas y cintas con albóndigas.</div></div>
+<div class="mapa"><img src="img/mapa4_fila2.jpg" alt=""><div class="pie"><b>Tramos 5–9</b> (x 136–272 m): la sartén, trampolín y subida, puente de albóndigas, placas al cielo y meta.</div></div>
+<div class="leyenda">
+  <div><b>1 Salida</b> · plataforma de ladrillo con la franja de cuadros y 2 nachos</div>
+  <div><b>2 Placas</b> · cuatro placas en fila con fases escalonadas: se cruzan frías; checkpoint 1</div>
+  <div><b>3 Llamaradas</b> · pasillo con siete quemadores en zigzag y un tomate</div>
+  <div><b>4 Cintas</b> · tres cintas rápidas (la del medio en contra) y dos cañones de albóndigas; checkpoint 2</div>
+  <div><b>5 Sartén</b> · arena redonda con cinco placas, dos chiles, dos tomates y la corona 1 (la placa central lanza a la corona 2)</div>
+  <div><b>6 Subida</b> · trampolín a 5 m y tres escalones con llamarada hasta 8 m; checkpoint 3</div>
+  <div><b>7 Puente</b> · puente estrecho de 26 m con tres cañones de albóndigas y un martillo; checkpoint 4</div>
+  <div><b>8 Placas al cielo</b> · cuatro placas en escalera (8 → 15,5 m) y un limón</div>
+  <div><b>9 Meta</b> · plataforma de llegada y portería a 17 m</div>
+</div>
+
+
+<h2 class="salto">Mapa del nivel 5 · «La gran final»</h2>
+<p>31 nachos y 3 coronas (máx. 460 puntos), 7 villanos (3 tomates, 2 chiles, 2 limones), 5 checkpoints y una muestra de cada
+mecanismo del juego: barras, bumpers, hielo, intermitentes, placas, llamaradas, discos, cintas, puertas, martillos, cañones de nieve
+y de albóndigas, carámbanos, trampolines y ventilador. Es el más largo (unos 300 m) y sube de 0 a 25 m; de noche, con estrellas
+y fuegos artificiales.</p>
+<div class="mapa"><img src="img/mapa5_isometrico.jpg" alt=""><div class="pie"><b>Vista general</b> (isométrica), de izquierda (salida) a derecha (meta).</div></div>
+<div class="mapa"><img src="img/mapa5_fila1.jpg" alt=""><div class="pie"><b>Tramos 1–4</b> (x 0–152 m): salida con barras y bumpers, hielo e intermitentes, placas y llamaradas, discos y cintas.</div></div>
+<div class="mapa"><img src="img/mapa5_fila2.jpg" alt=""><div class="pie"><b>Tramos 5–9</b> (x 152–304 m): puertas y martillos, cañones, la torre final y la meta.</div></div>
+<div class="leyenda">
+  <div><b>1 Salida</b> · plataforma violeta con la franja dorada y 2 nachos</div>
+  <div><b>2 Barras</b> · dos barras giratorias en sentidos opuestos y dos bumpers; checkpoint 1</div>
+  <div><b>3 Hielo</b> · pista de hielo con un tomate y cinco intermitentes que suben a 3 m; checkpoint 2</div>
+  <div><b>4 Placas</b> · placas calientes y llamaradas con un chile; la corona 1 en una repisa alta a la que dispara una placa</div>
+  <div><b>5 Discos</b> · discos y cintas sobre la baba con dos limones; checkpoint 3</div>
+  <div><b>6 Puertas</b> · dos muros de puertas y dos martillos con dos tomates; checkpoint 4</div>
+  <div><b>7 Cañones</b> · bolas de nieve y albóndigas cruzadas, carámbanos y un chile</div>
+  <div><b>8 Torre</b> · trampolín, ventilador (8 → 18 m), isla de la corona 2 y trampolín final a 23 m; checkpoint 5</div>
+  <div><b>9 Meta</b> · plataforma dorada a 25 m con la corona 3 y la portería</div>
+</div>
+
+</body>
+</html>

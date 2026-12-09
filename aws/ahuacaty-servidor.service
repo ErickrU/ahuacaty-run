@@ -1,0 +1,39 @@
+# Servicio systemd del servidor dedicado de Ahuacaty Run (lo instala el
+# user-data de aws/servidor.yaml; también sirve en cualquier Linux con systemd).
+#
+#   /opt/ahuacaty/ahuacaty-servidor   binario exportado («Servidor Linux …»)
+#   /etc/ahuacaty/entorno             AHUACATY_CLAVE, AHUACATY_PUERTO, AHUACATY_MAX
+#                                     (lo escribe el arranque de la instancia; 640 root:ahuacaty)
+#
+# Registro:  journalctl -u ahuacaty-servidor -f
+[Unit]
+Description=Servidor dedicado de Ahuacaty Run
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ahuacaty
+Group=ahuacaty
+# Valores por defecto; /etc/ahuacaty/entorno los sobreescribe
+Environment=AHUACATY_PUERTO=7777 AHUACATY_MAX=8
+Environment=HOME=/var/lib/ahuacaty
+EnvironmentFile=-/etc/ahuacaty/entorno
+# escuchar=* : el servidor acepta conexiones de otras máquinas; quién llega hasta
+# aquí lo decide el grupo de seguridad (solo UDP del juego) de servidor.yaml.
+ExecStart=/opt/ahuacaty/ahuacaty-servidor --headless -- servidor escuchar=* puerto=$AHUACATY_PUERTO max=$AHUACATY_MAX
+Restart=always
+RestartSec=3
+# El servidor no necesita más que su carpeta de datos y la red
+StateDirectory=ahuacaty
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

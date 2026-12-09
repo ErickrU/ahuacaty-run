@@ -1,0 +1,166 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://escenas/modelo_estatico.gd" id="Script_1"]
+[ext_resource type="Script" path="res://escenas/malla_redondeada.gd" id="Script_2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.8, 0.92, 0.32, 1.0)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.3, 0.66, 0.32, 1.0)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+albedo_color = Color(0.97, 0.97, 1.0, 1.0)
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_1"]
+height = 0.84
+material = SubResource("StandardMaterial3D_1")
+radial_segments = 32
+radius = 0.42
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_2"]
+height = 0.22
+material = SubResource("StandardMaterial3D_1")
+radial_segments = 16
+radius = 0.11
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_3"]
+height = 0.28
+material = SubResource("StandardMaterial3D_2")
+radial_segments = 16
+radius = 0.14
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
+albedo_color = Color(0.97, 0.97, 0.97, 1.0)
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5"]
+albedo_color = Color(0.08, 0.06, 0.08, 1.0)
+roughness = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6"]
+albedo_color = Color(0.25, 0.12, 0.08, 1.0)
+roughness = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_4"]
+height = 0.2
+material = SubResource("StandardMaterial3D_4")
+radial_segments = 16
+radius = 0.1
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_5"]
+height = 0.1
+material = SubResource("StandardMaterial3D_5")
+radial_segments = 12
+radius = 0.05
+rings = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = SubResource("StandardMaterial3D_6")
+size = Vector3(0.21, 0.045, 0.045)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7"]
+albedo_color = Color(0.3, 0.12, 0.05, 1.0)
+roughness = 0.9
+
+[node name="Limon" type="Node3D"]
+script = ExtResource("Script_1")
+excluir = Array[String](["AlaI", "AlaD"])
+
+[node name="Cuerpo" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 0.0, 0.0)
+scale = Vector3(1.25, 0.9, 1.0)
+mesh = SubResource("SphereMesh_1")
+
+[node name="PuntaI" type="MeshInstance3D" parent="."]
+position = Vector3(-0.52, 0.0, 0.0)
+mesh = SubResource("SphereMesh_2")
+
+[node name="PuntaD" type="MeshInstance3D" parent="."]
+position = Vector3(0.52, 0.0, 0.0)
+mesh = SubResource("SphereMesh_2")
+
+[node name="Hoja" type="MeshInstance3D" parent="."]
+position = Vector3(0.05, 0.4, 0.0)
+rotation = Vector3(0.0, 0.523599, 0.0)
+scale = Vector3(1.8, 0.25, 0.9)
+mesh = SubResource("SphereMesh_3")
+
+[node name="AlaI" type="Node3D" parent="."]
+position = Vector3(-0.3, 0.22, -0.05)
+
+[node name="Pluma" type="MeshInstance3D" parent="AlaI"]
+script = ExtResource("Script_2")
+tipo = 0
+tamano = Vector3(0.75, 0.06, 0.42)
+radio = 0.028
+material = SubResource("StandardMaterial3D_3")
+position = Vector3(-0.435, 0.05, 0.0)
+
+[node name="Pluma2" type="MeshInstance3D" parent="AlaI"]
+script = ExtResource("Script_2")
+tipo = 0
+tamano = Vector3(0.45, 0.05, 0.3)
+radio = 0.024
+material = SubResource("StandardMaterial3D_3")
+position = Vector3(-0.72, 0.0, -0.08)
+
+[node name="AlaD" type="Node3D" parent="."]
+position = Vector3(0.3, 0.22, -0.05)
+
+[node name="Pluma" type="MeshInstance3D" parent="AlaD"]
+script = ExtResource("Script_2")
+tipo = 0
+tamano = Vector3(0.75, 0.06, 0.42)
+radio = 0.028
+material = SubResource("StandardMaterial3D_3")
+position = Vector3(0.435, 0.05, 0.0)
+
+[node name="Pluma2" type="MeshInstance3D" parent="AlaD"]
+script = ExtResource("Script_2")
+tipo = 0
+tamano = Vector3(0.45, 0.05, 0.3)
+radio = 0.024
+material = SubResource("StandardMaterial3D_3")
+position = Vector3(0.72, 0.0, -0.08)
+
+[node name="OjoI" type="MeshInstance3D" parent="."]
+position = Vector3(-0.17, 0.1, 0.36)
+mesh = SubResource("SphereMesh_4")
+
+[node name="PupilaI" type="MeshInstance3D" parent="."]
+position = Vector3(-0.17, 0.095, 0.44)
+mesh = SubResource("SphereMesh_5")
+
+[node name="CejaI" type="MeshInstance3D" parent="."]
+position = Vector3(-0.17, 0.245, 0.39)
+rotation = Vector3(0.0, 0.0, -0.383972)
+mesh = SubResource("BoxMesh_1")
+
+[node name="OjoD" type="MeshInstance3D" parent="."]
+position = Vector3(0.17, 0.1, 0.36)
+mesh = SubResource("SphereMesh_4")
+
+[node name="PupilaD" type="MeshInstance3D" parent="."]
+position = Vector3(0.17, 0.095, 0.44)
+mesh = SubResource("SphereMesh_5")
+
+[node name="CejaD" type="MeshInstance3D" parent="."]
+position = Vector3(0.17, 0.245, 0.39)
+rotation = Vector3(0.0, 0.0, 0.383972)
+mesh = SubResource("BoxMesh_1")
+
+[node name="Boca" type="MeshInstance3D" parent="."]
+script = ExtResource("Script_2")
+tipo = 0
+tamano = Vector3(0.2, 0.05, 0.05)
+radio = 0.02
+material = SubResource("StandardMaterial3D_7")
+position = Vector3(0.0, -0.15, 0.4)

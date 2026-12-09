@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://escenas/meta.gd" id="Script_1"]
+[ext_resource type="PackedScene" path="res://modelos/porteria.tscn" id="PackedScene_1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(1.4, 4.2, 7.2)
+
+[node name="Meta" type="Area3D"]
+script = ExtResource("Script_1")
+collision_layer = 0
+collision_mask = 2
+
+[node name="Forma" type="CollisionShape3D" parent="."]
+position = Vector3(0.0, 2.1, 0.0)
+shape = SubResource("BoxShape3D_1")
+
+[node name="Modelo" parent="." instance=ExtResource("PackedScene_1")]

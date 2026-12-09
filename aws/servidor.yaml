@@ -1,0 +1,184 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Ahuacaty Run - servidor dedicado (Godot 4.7 sin ventana). Una instancia EC2 con IP fija
+  que corre el servidor como servicio systemd. Unico puerto abierto: el UDP del juego.
+  Administracion solo por SSM Session Manager (sin SSH ni puerto 22). Ver aws/README.md.
+
+Parameters:
+  BucketBinario:
+    Type: String
+    Description: Bucket S3 privado de tu cuenta donde esta ahuacaty-servidor.zip (lo sube aws/desplegar.sh).
+  ClaveBinario:
+    Type: String
+    Default: ahuacaty-servidor.zip
+    Description: Nombre del archivo zip dentro del bucket.
+  CidrPermitido:
+    Type: String
+    AllowedPattern: '^(\d{1,3}\.){3}\d{1,3}/\d{1,2}$'
+    ConstraintDescription: Debe ser un CIDR IPv4, por ejemplo 0.0.0.0/0 o 189.203.10.0/24.
+    Description: >-
+      Desde que direcciones se puede llegar al puerto del juego. 0.0.0.0/0 = cualquier maquina de
+      internet puede hablar con el servidor (solo la clave de la sala impide entrar a jugar). Para
+      cerrarlo mas, pon la IP publica de tus amigos (x.x.x.x/32). Sin valor por defecto a proposito.
+  Puerto:
+    Type: Number
+    Default: 7777
+    MinValue: 1024
+    MaxValue: 65535
+    Description: Puerto UDP del juego.
+  MaxJugadores:
+    Type: Number
+    Default: 8
+    MinValue: 2
+    MaxValue: 32
+  TipoInstancia:
+    Type: String
+    Default: t4g.micro
+    AllowedValues: [t4g.nano, t4g.micro, t4g.small, t4g.medium, t3.micro, t3.small, t3a.micro, t3a.small]
+    Description: t4g = Graviton (arm64, mas barato). Si la region no tiene t4g usa t3.micro (x86_64).
+  ParametroClave:
+    Type: String
+    Default: /ahuacaty/clave
+    Description: >-
+      Nombre del parametro de SSM (tipo SecureString) con la clave de la sala. Si el parametro no
+      existe, el servidor arranca sin clave y cualquiera que llegue al puerto puede jugar.
+  ImagenArm64:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64
+    Description: Amazon Linux 2023 arm64 mas reciente (se resuelve solo).
+  ImagenX86:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+    Description: Amazon Linux 2023 x86_64 mas reciente (se resuelve solo).
+
+Conditions:
+  EsGraviton: !Equals [!Select [0, !Split [".", !Ref TipoInstancia]], t4g]
+
+Resources:
+  # ---- Permisos de la instancia: hablar con SSM, leer el zip y la clave; nada mas
+  Rol:
+    Type: AWS::IAM::Role
+    Properties:
+      Description: Servidor dedicado de Ahuacaty Run
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ec2.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore
+      Policies:
+        - PolicyName: ahuacaty-servidor
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: LeerBinario
+                Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub arn:${AWS::Partition}:s3:::${BucketBinario}/${ClaveBinario}
+              - Sid: LeerClaveDeLaSala
+                Effect: Allow
+                Action: ssm:GetParameter
+                Resource: !Sub arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${ParametroClave}
+              - Sid: DescifrarClave
+                Effect: Allow
+                Action: kms:Decrypt
+                Resource: "*"
+                Condition:
+                  StringEquals:
+                    kms:ViaService: !Sub ssm.${AWS::Region}.amazonaws.com
+  PerfilInstancia:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles: [!Ref Rol]
+
+  # ---- Red: solo entra el UDP del juego desde CidrPermitido. Sin SSH (se usa SSM).
+  GrupoSeguridad:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Ahuacaty Run - solo el puerto UDP del juego
+      SecurityGroupIngress:
+        - IpProtocol: udp
+          FromPort: !Ref Puerto
+          ToPort: !Ref Puerto
+          CidrIp: !Ref CidrPermitido
+          Description: Puerto del juego (ENet/UDP)
+      # Salida: la regla por defecto (todo) basta para S3, SSM y actualizaciones.
+      # Se crea en la VPC por defecto de la region.
+      Tags:
+        - { Key: Name, Value: ahuacaty-servidor }
+
+  Instancia:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !If [EsGraviton, !Ref ImagenArm64, !Ref ImagenX86]
+      InstanceType: !Ref TipoInstancia
+      IamInstanceProfile: !Ref PerfilInstancia
+      SecurityGroupIds: [!GetAtt GrupoSeguridad.GroupId]
+      MetadataOptions:
+        HttpEndpoint: enabled
+        HttpTokens: required          # IMDSv2 obligatorio
+        HttpPutResponseHopLimit: 1
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            VolumeType: gp3
+            VolumeSize: 8
+            Encrypted: true
+            DeleteOnTermination: true
+      Tags:
+        - { Key: Name, Value: ahuacaty-servidor }
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          # Instala el servidor de Ahuacaty Run al arrancar la instancia por primera vez.
+          set -euxo pipefail
+          exec > >(tee /var/log/ahuacaty-instalacion.log | logger -t ahuacaty) 2>&1
+          dnf install -y -q unzip
+          case "$(uname -m)" in aarch64) BIN=arm64 ;; x86_64) BIN=x86_64 ;; *) echo "arquitectura rara"; exit 1 ;; esac
+          id -u ahuacaty > /dev/null 2>&1 || useradd --system --home-dir /var/lib/ahuacaty --create-home --shell /sbin/nologin ahuacaty
+          mkdir -p /opt/ahuacaty /etc/ahuacaty
+          aws s3 cp "s3://${BucketBinario}/${ClaveBinario}" /tmp/servidor.zip --region ${AWS::Region}
+          rm -rf /tmp/servidor && unzip -o -q /tmp/servidor.zip -d /tmp/servidor && rm -f /tmp/servidor.zip
+          install -m 755 "/tmp/servidor/servidor/ahuacaty-servidor.$BIN" /opt/ahuacaty/ahuacaty-servidor
+          install -m 644 /tmp/servidor/servidor/ahuacaty-servidor.service /etc/systemd/system/ahuacaty-servidor.service
+          rm -rf /tmp/servidor
+          # Clave de la sala: del parametro SecureString a un archivo que solo leen root y el servicio
+          umask 077
+          {
+            echo "AHUACATY_PUERTO=${Puerto}"
+            echo "AHUACATY_MAX=${MaxJugadores}"
+            if CLAVE=$(aws ssm get-parameter --name "${ParametroClave}" --with-decryption --query Parameter.Value --output text --region ${AWS::Region} 2> /dev/null); then
+              echo "AHUACATY_CLAVE=$CLAVE"
+            else
+              echo "# Sin parametro ${ParametroClave}: el servidor arranca SIN clave" >&2
+            fi
+          } > /etc/ahuacaty/entorno
+          chown root:ahuacaty /etc/ahuacaty/entorno
+          chmod 640 /etc/ahuacaty/entorno
+          systemctl daemon-reload
+          systemctl enable --now ahuacaty-servidor
+          systemctl --no-pager status ahuacaty-servidor || true
+
+  # IP publica fija: sobrevive a parar/arrancar la instancia
+  IP:
+    Type: AWS::EC2::EIP
+    Properties:
+      Domain: vpc
+      InstanceId: !Ref Instancia
+      Tags:
+        - { Key: Name, Value: ahuacaty-servidor }
+
+Outputs:
+  DireccionServidor:
+    Description: Lo que se escribe en el lobby del juego (Servidor).
+    Value: !Sub ${IP}:${Puerto}
+  InstanciaId:
+    Value: !Ref Instancia
+  Consola:
+    Description: Terminal en la instancia por SSM (hace falta el session-manager-plugin).
+    Value: !Sub aws ssm start-session --target ${Instancia} --region ${AWS::Region}
+  Registro:
+    Description: Ver el registro del servidor desde la consola SSM.
+    Value: sudo journalctl -u ahuacaty-servidor -f

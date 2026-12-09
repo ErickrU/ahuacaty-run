@@ -1,0 +1,24 @@
+# Godot 4+: caché de importación (se regenera sola al abrir el proyecto)
+.godot/
+/android/
+
+# Python y macOS
+__pycache__/
+.DS_Store
+
+# Salida de herramientas/exportar.sh (DMG, zips, ejecutables: van en Releases, no en git)
+/exportado/
+
+# Capturas en PNG: las regenera capturas/capturas.tscn; el repo guarda los JPG
+/docs/img/*.png
+
+# Datos personales o locales: matrícula para la copia del informe del curso,
+# credenciales de exportación y variables de despliegue
+.matricula
+.env
+*.local.env
+/docs/.informe_curso.html
+
+# Copias de seguridad y registros
+*.zip
+*.log

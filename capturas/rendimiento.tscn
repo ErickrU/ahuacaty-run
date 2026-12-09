@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://capturas/lanzador.gd" id="1_lanz"]
+[ext_resource type="Script" path="res://capturas/rendimiento.gd" id="2_rend"]
+
+[node name="Lanzador" type="Node"]
+script = ExtResource("1_lanz")
+script_util = ExtResource("2_rend")

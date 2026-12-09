@@ -1,0 +1,72 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://escenas/fiebre.gd" id="1_fie"]
+[ext_resource type="PackedScene" path="res://escenas/jugador.tscn" id="2_jug"]
+[ext_resource type="PackedScene" path="res://escenas/entorno.tscn" id="3_ent"]
+[ext_resource type="PackedScene" path="res://escenas/plataforma.tscn" id="4_plat"]
+[ext_resource type="PackedScene" path="res://escenas/bumper.tscn" id="5_bump"]
+
+[node name="Fiebre" type="Node3D"]
+script = ExtResource("1_fie")
+modo_id = "fiebre"
+nombre_modo = "Fiebre de nachos"
+musica = "musica_fiebre"
+radio_arena = 13.0
+
+[node name="Arena" type="Node3D" parent="."]
+
+[node name="Suelo" parent="Arena" instance=ExtResource("4_plat")]
+position = Vector3(0, -0.75, 0)
+tamano = Vector3(27, 1.5, 27)
+color = Color(1, 0.85, 0.3, 1)
+radio = 0.6
+
+[node name="Centro" parent="Arena" instance=ExtResource("4_plat")]
+position = Vector3(0, 0.02, 0)
+tamano = Vector3(8, 0.04, 8)
+color = Color(1, 0.45, 0.7, 1)
+patron = 1
+radio = 0.02
+
+[node name="Bumper1" parent="Arena" instance=ExtResource("5_bump")]
+position = Vector3(7, 0, 7)
+radio = 0.8
+fuerza = 11.0
+color = Color(1, 0.4, 0.5, 1)
+
+[node name="Bumper2" parent="Arena" instance=ExtResource("5_bump")]
+position = Vector3(-7, 0, 7)
+radio = 0.8
+fuerza = 11.0
+color = Color(0.45, 0.75, 1, 1)
+
+[node name="Bumper3" parent="Arena" instance=ExtResource("5_bump")]
+position = Vector3(7, 0, -7)
+radio = 0.8
+fuerza = 11.0
+color = Color(0.45, 0.9, 0.65, 1)
+
+[node name="Bumper4" parent="Arena" instance=ExtResource("5_bump")]
+position = Vector3(-7, 0, -7)
+radio = 0.8
+fuerza = 11.0
+color = Color(0.7, 0.55, 1, 1)
+
+[node name="Coleccionables" type="Node3D" parent="."]
+
+[node name="Villanos" type="Node3D" parent="."]
+
+[node name="Jugador" parent="." instance=ExtResource("2_jug")]
+position = Vector3(0, 0.1, 0)
+
+[node name="Entorno" parent="." instance=ExtResource("3_ent")]
+tema = 0
+desde_x = -40.0
+hasta_x = 40.0
+color_baba_a = Color(1, 0.75, 0.3, 1)
+color_baba_b = Color(0.95, 0.45, 0.15, 1)
+cielo_arriba = Color(0.3, 0.6, 1, 1)
+cielo_horizonte = Color(0.95, 0.9, 0.8, 1)
+suelo_abajo = Color(0.9, 0.5, 0.25, 1)
+suelo_horizonte = Color(1, 0.85, 0.6, 1)
+color_niebla = Color(1, 0.9, 0.75, 1)

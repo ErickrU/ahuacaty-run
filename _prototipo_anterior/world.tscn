@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://dquaymrogmp5j"]
+
+[ext_resource type="PackedScene" uid="uid://7dc53l7l1r0p" path="res://personaje_1.tscn" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://dialg1p45ptwo" path="res://jugador.gd" id="1_fj7yv"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_dboh1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dboh1"]
+size = Vector3(7.788452, 0.001, 7.244873)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_p4ogm"]
+radius = 0.8413086
+
+[sub_resource type="Environment" id="Environment_dboh1"]
+
+[node name="World" type="Node3D" unique_id=885131714]
+
+[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=1873453295]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=506004513]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1053550464]
+transform = Transform3D(3.394565, 0, 0, 0, 1, 0, 0, 0, 3.354429, -0.00343287, 0, 0.0019402504)
+mesh = SubResource("PlaneMesh_dboh1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1990453363]
+transform = Transform3D(1, 0, 0, 0, 2.3468866, 0, 0, 0, 1, 0.41382527, -0.16185272, -0.45006537)
+shape = SubResource("BoxShape3D_dboh1")
+debug_color = Color(0, 11.708403, 13.469126, 0.41960785)
+
+[node name="Jugador" type="CharacterBody3D" parent="." unique_id=1371644360 node_paths=PackedStringArray("pivote_camara", "animation_player", "personaje_modelo")]
+script = ExtResource("1_fj7yv")
+pivote_camara = NodePath("PivoteCamara")
+animation_player = NodePath("PERSONAJE 1/AnimationPlayer")
+personaje_modelo = NodePath("PERSONAJE 1")
+
+[node name="PERSONAJE 1" parent="Jugador" unique_id=1213045419 instance=ExtResource("1_f3sb7")]
+
+[node name="metarig" parent="Jugador/PERSONAJE 1" index="0" unique_id=79418842]
+transform = Transform3D(0.9999181, -0.007682305, 0.010232832, 0.007705585, 0.9999678, -0.0022376224, -0.010215313, 0.0023162896, 0.9999451, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Jugador/PERSONAJE 1/metarig" index="0" unique_id=1642615102]
+bones/1/rotation = Quaternion(-0.16279395, -0.24989858, 0.050763227, 0.95313793)
+bones/8/rotation = Quaternion(-0.21296547, 0.66668385, -0.5126652, 0.49734575)
+bones/12/rotation = Quaternion(-0.19870134, -0.66740084, 0.5047314, 0.5102355)
+bones/15/rotation = Quaternion(-3.6686878e-08, 0.6969363, 0.71713305, -2.5316421e-08)
+bones/16/rotation = Quaternion(-3.6686878e-08, 0.6969363, 0.71713305, -2.5316421e-08)
+bones/20/rotation = Quaternion(0.6473678, -0.09757235, 0.017611343, 0.7557013)
+bones/25/rotation = Quaternion(0.6473676, 0.09757246, -0.01761117, 0.7557014)
+bones/26/rotation = Quaternion(0.8909245, 0.022793578, 0.012444605, -0.4534083)
+bones/27/rotation = Quaternion(-4.892839e-08, 0.99568605, -0.09278608, -5.4995223e-07)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Jugador" unique_id=440997393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.883571, -0.26060164)
+shape = SubResource("CapsuleShape3D_p4ogm")
+
+[node name="PivoteCamara" type="Node3D" parent="Jugador" unique_id=619062026]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Jugador/PivoteCamara" unique_id=415522073]
+spring_length = 4.0
+
+[node name="Camera3D" type="Camera3D" parent="Jugador/PivoteCamara/SpringArm3D" unique_id=1502272165]
+current = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1105265851]
+environment = SubResource("Environment_dboh1")
+
+[node name="DirectionalLight3D" type="AreaLight3D" parent="." unique_id=894981715]
+
+[editable path="Jugador/PERSONAJE 1"]

@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://escenas/llamarada.gd" id="Script_1"]
+
+[node name="Llamarada" type="Node3D"]
+script = ExtResource("Script_1")
+
+[node name="Zona" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Cuerpo" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0

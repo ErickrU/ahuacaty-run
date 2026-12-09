@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://escenas/checkpoint.gd" id="Script_1"]
+[ext_resource type="PackedScene" path="res://modelos/bandera.tscn" id="PackedScene_1"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_1"]
+height = 3.2
+radius = 1.7
+
+[node name="Checkpoint" type="Area3D"]
+script = ExtResource("Script_1")
+collision_layer = 0
+collision_mask = 2
+
+[node name="Forma" type="CollisionShape3D" parent="."]
+position = Vector3(0.0, 1.6, 0.0)
+shape = SubResource("CylinderShape3D_1")
+
+[node name="Modelo" parent="." instance=ExtResource("PackedScene_1")]

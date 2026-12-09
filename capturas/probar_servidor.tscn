@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c7probarservidor"]
+
+[ext_resource type="Script" path="res://capturas/probar_servidor.gd" id="1"]
+
+[node name="ProbarServidor" type="Node"]
+script = ExtResource("1")

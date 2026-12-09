@@ -1,0 +1,124 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://escenas/modelo_estatico.gd" id="Script_1"]
+[ext_resource type="Script" path="res://escenas/malla_redondeada.gd" id="Script_2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(1.0, 0.8, 0.22, 1.0)
+emission = Color(1.0, 0.7, 0.1, 1.0)
+emission_enabled = true
+emission_energy_multiplier = 0.25
+metallic = 0.85
+roughness = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.85, 0.15, 0.25, 1.0)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+albedo_color = Color(0.95, 0.2, 0.3, 1.0)
+emission = Color(1.0, 0.1, 0.2, 1.0)
+emission_enabled = true
+emission_energy_multiplier = 1.2
+roughness = 0.1
+
+[sub_resource type="TorusMesh" id="TorusMesh_1"]
+inner_radius = 0.33
+material = SubResource("StandardMaterial3D_1")
+outer_radius = 0.46
+ring_segments = 16
+rings = 48
+
+[sub_resource type="SphereMesh" id="SphereMesh_1"]
+height = 0.72
+material = SubResource("StandardMaterial3D_2")
+radial_segments = 32
+radius = 0.36
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_2"]
+height = 0.13
+material = SubResource("StandardMaterial3D_3")
+radial_segments = 12
+radius = 0.065
+rings = 8
+
+[node name="Corona" type="Node3D"]
+script = ExtResource("Script_1")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+script = ExtResource("Script_2")
+tipo = 1
+tamano = Vector3(0.44, 0.16, 0.0)
+radio = 0.06
+material = SubResource("StandardMaterial3D_1")
+position = Vector3(0.0, 0.08, 0.0)
+
+[node name="Aro" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 0.2, 0.0)
+mesh = SubResource("TorusMesh_1")
+
+[node name="Cojin" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 0.16, 0.0)
+scale = Vector3(1.0, 0.65, 1.0)
+mesh = SubResource("SphereMesh_1")
+
+[node name="Punta1" type="MeshInstance3D" parent="."]
+script = ExtResource("Script_2")
+tipo = 2
+tamano = Vector3(0.12, 0.36, 0.0)
+radio = 0.05
+material = SubResource("StandardMaterial3D_1")
+position = Vector3(0.4, 0.41, 0.0)
+
+[node name="Gema1" type="MeshInstance3D" parent="."]
+position = Vector3(0.4, 0.62, 0.0)
+mesh = SubResource("SphereMesh_2")
+
+[node name="Punta2" type="MeshInstance3D" parent="."]
+script = ExtResource("Script_2")
+tipo = 2
+tamano = Vector3(0.12, 0.36, 0.0)
+radio = 0.05
+material = SubResource("StandardMaterial3D_1")
+position = Vector3(0.123607, 0.41, 0.380423)
+
+[node name="Gema2" type="MeshInstance3D" parent="."]
+position = Vector3(0.123607, 0.62, 0.380423)
+mesh = SubResource("SphereMesh_2")
+
+[node name="Punta3" type="MeshInstance3D" parent="."]
+script = ExtResource("Script_2")
+tipo = 2
+tamano = Vector3(0.12, 0.36, 0.0)
+radio = 0.05
+material = SubResource("StandardMaterial3D_1")
+position = Vector3(-0.323607, 0.41, 0.235114)
+
+[node name="Gema3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.323607, 0.62, 0.235114)
+mesh = SubResource("SphereMesh_2")
+
+[node name="Punta4" type="MeshInstance3D" parent="."]
+script = ExtResource("Script_2")
+tipo = 2
+tamano = Vector3(0.12, 0.36, 0.0)
+radio = 0.05
+material = SubResource("StandardMaterial3D_1")
+position = Vector3(-0.323607, 0.41, -0.235114)
+
+[node name="Gema4" type="MeshInstance3D" parent="."]
+position = Vector3(-0.323607, 0.62, -0.235114)
+mesh = SubResource("SphereMesh_2")
+
+[node name="Punta5" type="MeshInstance3D" parent="."]
+script = ExtResource("Script_2")
+tipo = 2
+tamano = Vector3(0.12, 0.36, 0.0)
+radio = 0.05
+material = SubResource("StandardMaterial3D_1")
+position = Vector3(0.123607, 0.41, -0.380423)
+
+[node name="Gema5" type="MeshInstance3D" parent="."]
+position = Vector3(0.123607, 0.62, -0.380423)
+mesh = SubResource("SphereMesh_2")

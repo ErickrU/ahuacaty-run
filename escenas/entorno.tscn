@@ -1,0 +1,109 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Shader" path="res://escenas/materiales/baba.gdshader" id="1_baba"]
+[ext_resource type="Script" path="res://escenas/decoracion.gd" id="2_deco"]
+[ext_resource type="Script" path="res://escenas/entorno.gd" id="3_ent"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
+sky_top_color = Color(0.36, 0.62, 0.98, 1)
+sky_horizon_color = Color(0.84, 0.92, 1.0, 1)
+sky_curve = 0.1
+ground_bottom_color = Color(0.85, 0.45, 0.66, 1)
+ground_horizon_color = Color(0.97, 0.8, 0.9, 1)
+sun_angle_max = 30.0
+sun_curve = 0.15
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("ProceduralSkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 2
+ambient_light_color = Color(0.82, 0.86, 0.95, 1)
+ambient_light_energy = 1.0
+reflected_light_source = 1
+tonemap_mode = 3
+tonemap_exposure = 1.05
+tonemap_white = 1.2
+glow_enabled = true
+glow_intensity = 0.4
+glow_strength = 0.85
+glow_bloom = 0.04
+glow_blend_mode = 2
+glow_hdr_threshold = 1.15
+fog_enabled = true
+fog_light_color = Color(0.9, 0.82, 0.94, 1)
+fog_density = 0.0022
+fog_sky_affect = 0.08
+adjustment_enabled = true
+adjustment_saturation = 1.1
+adjustment_contrast = 1.02
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_baba"]
+shader = ExtResource("1_baba")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_baba"]
+material = SubResource("ShaderMaterial_baba")
+size = Vector2(900, 360)
+subdivide_width = 150
+subdivide_depth = 60
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_burbuja"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 0.55)
+
+[sub_resource type="SphereMesh" id="SphereMesh_burbuja"]
+material = SubResource("StandardMaterial3D_burbuja")
+radius = 0.35
+height = 0.7
+radial_segments = 10
+rings = 5
+
+[sub_resource type="Curve" id="Curve_burbuja"]
+_data = [Vector2(0, 0.2), 0.0, 0.0, 0, 0, Vector2(0.85, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="Entorno" type="Node3D"]
+script = ExtResource("3_ent")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.907571, 0.663225, 0)
+light_color = Color(1, 0.97, 0.92, 1)
+light_energy = 1.3
+shadow_enabled = true
+shadow_blur = 1.6
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 90.0
+
+[node name="Baba" type="MeshInstance3D" parent="."]
+position = Vector3(120, -9, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_baba")
+
+[node name="Burbujas" type="CPUParticles3D" parent="Baba"]
+position = Vector3(0, 0.2, 0)
+cast_shadow = 0
+amount = 90
+lifetime = 7.0
+preprocess = 7.0
+mesh = SubResource("SphereMesh_burbuja")
+emission_shape = 3
+emission_box_extents = Vector3(180, 0.2, 26)
+direction = Vector3(0, 1, 0)
+spread = 6.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.35
+initial_velocity_max = 0.7
+scale_amount_min = 0.6
+scale_amount_max = 1.6
+scale_amount_curve = SubResource("Curve_burbuja")
+color = Color(1, 0.75, 0.88, 1)
+
+[node name="Decoracion" type="Node3D" parent="."]
+script = ExtResource("2_deco")

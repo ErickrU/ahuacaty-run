@@ -1,0 +1,21 @@
+MÚSICA
+------
+Todas las pistas de música son de Kevin MacLeod (incompetech.com) y se usan bajo la
+licencia Creative Commons: By Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+  musica_menu.ogg      "Monkeys Spinning Monkeys"  Kevin MacLeod (incompetech.com)
+  musica_nivel1.ogg    "Funk Game Loop"            Kevin MacLeod (incompetech.com)
+  musica_nivel2.ogg    "Groove Grove"              Kevin MacLeod (incompetech.com)
+  musica_nivel3.ogg    "Pixelland"                 Kevin MacLeod (incompetech.com)
+  musica_nivel4.ogg    "Disco Medusae"             Kevin MacLeod (incompetech.com)
+  musica_nivel5.ogg    "Wallpaper"                 Kevin MacLeod (incompetech.com)
+  musica_galletas.ogg  "Fluffing a Duck"           Kevin MacLeod (incompetech.com)
+  musica_fiebre.ogg    "Run Amok"                  Kevin MacLeod (incompetech.com)
+
+Los archivos originales (MP3) se descargaron de https://incompetech.com/music/royalty-free/
+y se convirtieron a OGG Vorbis normalizados (herramientas/README.md).
+
+EFECTOS
+-------
+Los efectos de sonido (*.wav) están sintetizados por código con herramientas/sonidos.py
+(Erick Alexander Rangel Urbina).

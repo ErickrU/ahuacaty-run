@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://escenas/galletas.gd" id="1_gal"]
+[ext_resource type="PackedScene" path="res://escenas/jugador.tscn" id="2_jug"]
+[ext_resource type="PackedScene" path="res://escenas/entorno.tscn" id="3_ent"]
+
+[node name="Galletas" type="Node3D"]
+script = ExtResource("1_gal")
+modo_id = "galletas"
+nombre_modo = "El piso de galletas"
+musica = "musica_galletas"
+tiempo_mas_largo_es_mejor = true
+
+[node name="Galletas" type="Node3D" parent="."]
+
+[node name="Coleccionables" type="Node3D" parent="."]
+
+[node name="Jugador" parent="." instance=ExtResource("2_jug")]
+position = Vector3(0, 0.1, 0)
+
+[node name="Entorno" parent="." instance=ExtResource("3_ent")]
+tema = 1
+desde_x = -40.0
+hasta_x = 40.0
+color_baba_a = Color(0.6, 0.42, 0.3, 1)
+color_baba_b = Color(0.4, 0.24, 0.16, 1)
+cielo_arriba = Color(0.98, 0.7, 0.45, 1)
+cielo_horizonte = Color(1, 0.9, 0.75, 1)
+suelo_abajo = Color(0.55, 0.35, 0.25, 1)
+suelo_horizonte = Color(0.9, 0.7, 0.55, 1)
+color_niebla = Color(0.95, 0.85, 0.75, 1)

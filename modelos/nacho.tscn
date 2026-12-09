@@ -1,0 +1,82 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://escenas/modelo_estatico.gd" id="Script_1"]
+[ext_resource type="Script" path="res://escenas/malla_redondeada.gd" id="Script_2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.98, 0.78, 0.25, 1.0)
+emission = Color(0.9, 0.6, 0.1, 1.0)
+emission_enabled = true
+emission_energy_multiplier = 0.35
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.72, 0.45, 0.15, 1.0)
+roughness = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_1"]
+height = 0.11
+material = SubResource("StandardMaterial3D_2")
+radial_segments = 10
+radius = 0.055
+rings = 8
+
+[node name="Nacho" type="Node3D"]
+script = ExtResource("Script_1")
+
+[node name="Totopo" type="MeshInstance3D" parent="."]
+script = ExtResource("Script_2")
+tipo = 3
+tamano = Vector3(1.0, 0.9, 0.12)
+radio = 0.1
+material = SubResource("StandardMaterial3D_1")
+
+[node name="Mota1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.18, -0.2, 0.06)
+scale = Vector3(1.0, 1.0, 0.4)
+mesh = SubResource("SphereMesh_1")
+
+[node name="MotaB1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.18, -0.2, -0.06)
+scale = Vector3(1.0, 1.0, 0.4)
+mesh = SubResource("SphereMesh_1")
+
+[node name="Mota2" type="MeshInstance3D" parent="."]
+position = Vector3(0.15, -0.05, 0.06)
+scale = Vector3(1.0, 1.0, 0.4)
+mesh = SubResource("SphereMesh_1")
+
+[node name="MotaB2" type="MeshInstance3D" parent="."]
+position = Vector3(0.15, -0.05, -0.06)
+scale = Vector3(1.0, 1.0, 0.4)
+mesh = SubResource("SphereMesh_1")
+
+[node name="Mota3" type="MeshInstance3D" parent="."]
+position = Vector3(0.02, 0.2, 0.06)
+scale = Vector3(1.0, 1.0, 0.4)
+mesh = SubResource("SphereMesh_1")
+
+[node name="MotaB3" type="MeshInstance3D" parent="."]
+position = Vector3(0.02, 0.2, -0.06)
+scale = Vector3(1.0, 1.0, 0.4)
+mesh = SubResource("SphereMesh_1")
+
+[node name="Mota4" type="MeshInstance3D" parent="."]
+position = Vector3(0.25, -0.3, 0.06)
+scale = Vector3(1.0, 1.0, 0.4)
+mesh = SubResource("SphereMesh_1")
+
+[node name="MotaB4" type="MeshInstance3D" parent="."]
+position = Vector3(0.25, -0.3, -0.06)
+scale = Vector3(1.0, 1.0, 0.4)
+mesh = SubResource("SphereMesh_1")
+
+[node name="Mota5" type="MeshInstance3D" parent="."]
+position = Vector3(-0.3, -0.33, 0.06)
+scale = Vector3(1.0, 1.0, 0.4)
+mesh = SubResource("SphereMesh_1")
+
+[node name="MotaB5" type="MeshInstance3D" parent="."]
+position = Vector3(-0.3, -0.33, -0.06)
+scale = Vector3(1.0, 1.0, 0.4)
+mesh = SubResource("SphereMesh_1")

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://7dc53l7l1r0p"]
+
+[ext_resource type="PackedScene" uid="uid://c44qkeq363uck" path="res://PERSONAJE 1.glb" id="1_ye630"]
+
+[node name="PERSONAJE 1" unique_id=1213045419 instance=ExtResource("1_ye630")]
+
+[node name="metarig" parent="." index="0" unique_id=79418842]
+transform = Transform3D(0.8519516, -0.19317695, -0.48668367, 0.22113295, 0.9752437, -1.4901161e-08, 0.47463515, -0.10762179, 0.87357825, 0, 0, 0)
+
+[node name="Skeleton3D" parent="metarig" index="0" unique_id=1642615102]
+bones/1/rotation = Quaternion(-0.16635633, -4.911696e-14, -3.9662453e-08, 0.9860657)
+bones/8/rotation = Quaternion(-0.028630402, 0.32736167, -0.7395087, 0.5874876)
+bones/12/rotation = Quaternion(-0.21564782, -0.8533638, 0.25211245, 0.4021263)
+bones/15/rotation = Quaternion(-3.134688e-08, 0.6969363, 0.71713305, -3.046405e-08)
+bones/16/rotation = Quaternion(-3.134688e-08, 0.6969363, 0.71713305, -3.046405e-08)
+bones/20/rotation = Quaternion(0.33738273, -0.09946303, 0.00019951537, 0.93609834)
+bones/21/rotation = Quaternion(0.8909245, -0.02279357, -0.012444589, -0.4534084)
+bones/25/rotation = Quaternion(0.89080757, 0.081006356, -0.034070816, 0.44580165)
+bones/26/rotation = Quaternion(0.8909245, 0.022793576, 0.012444606, -0.4534084)
+bones/27/rotation = Quaternion(-4.8928392e-08, 0.99568605, -0.092786096, -5.4995223e-07)

@@ -1,0 +1,224 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://escenas/modelo_estatico.gd" id="Script_1"]
+[ext_resource type="Script" path="res://escenas/malla_redondeada.gd" id="Script_2"]
+[ext_resource type="FontVariation" path="res://fuentes/fredoka_bold.tres" id="FontVariation_1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.97, 0.97, 0.99, 1.0)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.96, 0.25, 0.34, 1.0)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+albedo_color = Color(1.0, 0.8, 0.22, 1.0)
+metallic = 0.7
+roughness = 0.3
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_1"]
+height = 4.8
+radius = 0.36
+
+[sub_resource type="SphereMesh" id="SphereMesh_1"]
+height = 0.92
+material = SubResource("StandardMaterial3D_3")
+radial_segments = 32
+radius = 0.46
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
+albedo_color = Color(1.0, 0.3, 0.4, 1.0)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5"]
+albedo_color = Color(1.0, 0.85, 0.2, 1.0)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6"]
+albedo_color = Color(0.3, 0.8, 1.0, 1.0)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7"]
+albedo_color = Color(0.4, 0.95, 0.5, 1.0)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8"]
+albedo_color = Color(0.9, 0.4, 1.0, 1.0)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_9"]
+albedo_color = Color(1.0, 0.6, 0.2, 1.0)
+roughness = 0.8
+
+[node name="Porteria" type="Node3D"]
+script = ExtResource("Script_1")
+
+[node name="Pilares" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="PilarI" type="MeshInstance3D" parent="Pilares"]
+script = ExtResource("Script_2")
+tipo = 1
+tamano = Vector3(0.36, 4.8, 0.0)
+radio = 0.3
+material = SubResource("StandardMaterial3D_1")
+position = Vector3(0.0, 2.4, -3.9)
+
+[node name="FranjaI0" type="MeshInstance3D" parent="Pilares"]
+script = ExtResource("Script_2")
+tipo = 1
+tamano = Vector3(0.39, 0.5, 0.0)
+radio = 0.12
+material = SubResource("StandardMaterial3D_2")
+position = Vector3(0.0, 1.0, -3.9)
+
+[node name="FranjaI1" type="MeshInstance3D" parent="Pilares"]
+script = ExtResource("Script_2")
+tipo = 1
+tamano = Vector3(0.39, 0.5, 0.0)
+radio = 0.12
+material = SubResource("StandardMaterial3D_2")
+position = Vector3(0.0, 2.4, -3.9)
+
+[node name="FranjaI2" type="MeshInstance3D" parent="Pilares"]
+script = ExtResource("Script_2")
+tipo = 1
+tamano = Vector3(0.39, 0.5, 0.0)
+radio = 0.12
+material = SubResource("StandardMaterial3D_2")
+position = Vector3(0.0, 3.8, -3.9)
+
+[node name="FormaPilarI" type="CollisionShape3D" parent="Pilares"]
+position = Vector3(0.0, 2.4, -3.9)
+shape = SubResource("CylinderShape3D_1")
+
+[node name="BolaI" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 5.05, -3.9)
+mesh = SubResource("SphereMesh_1")
+
+[node name="PilarD" type="MeshInstance3D" parent="Pilares"]
+script = ExtResource("Script_2")
+tipo = 1
+tamano = Vector3(0.36, 4.8, 0.0)
+radio = 0.3
+material = SubResource("StandardMaterial3D_1")
+position = Vector3(0.0, 2.4, 3.9)
+
+[node name="FranjaD0" type="MeshInstance3D" parent="Pilares"]
+script = ExtResource("Script_2")
+tipo = 1
+tamano = Vector3(0.39, 0.5, 0.0)
+radio = 0.12
+material = SubResource("StandardMaterial3D_2")
+position = Vector3(0.0, 1.0, 3.9)
+
+[node name="FranjaD1" type="MeshInstance3D" parent="Pilares"]
+script = ExtResource("Script_2")
+tipo = 1
+tamano = Vector3(0.39, 0.5, 0.0)
+radio = 0.12
+material = SubResource("StandardMaterial3D_2")
+position = Vector3(0.0, 2.4, 3.9)
+
+[node name="FranjaD2" type="MeshInstance3D" parent="Pilares"]
+script = ExtResource("Script_2")
+tipo = 1
+tamano = Vector3(0.39, 0.5, 0.0)
+radio = 0.12
+material = SubResource("StandardMaterial3D_2")
+position = Vector3(0.0, 3.8, 3.9)
+
+[node name="FormaPilarD" type="CollisionShape3D" parent="Pilares"]
+position = Vector3(0.0, 2.4, 3.9)
+shape = SubResource("CylinderShape3D_1")
+
+[node name="BolaD" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 5.05, 3.9)
+mesh = SubResource("SphereMesh_1")
+
+[node name="Travesano" type="MeshInstance3D" parent="."]
+script = ExtResource("Script_2")
+tipo = 0
+tamano = Vector3(0.7, 0.9, 7.8)
+radio = 0.3
+material = SubResource("StandardMaterial3D_2")
+position = Vector3(0.0, 5.0, 0.0)
+
+[node name="Letrero" type="Label3D" parent="."]
+position = Vector3(-0.37, 5.0, 0.0)
+rotation = Vector3(0.0, -1.570796, 0.0)
+text = "META"
+font = ExtResource("FontVariation_1")
+font_size = 180
+pixel_size = 0.006
+outline_size = 28
+modulate = Color(1.0, 1.0, 1.0, 1.0)
+outline_modulate = Color(0.15, 0.05, 0.1, 1.0)
+
+[node name="LetreroDetras" type="Label3D" parent="."]
+position = Vector3(0.37, 5.0, 0.0)
+rotation = Vector3(0.0, 1.570796, 0.0)
+text = "META"
+font = ExtResource("FontVariation_1")
+font_size = 180
+pixel_size = 0.006
+outline_size = 28
+modulate = Color(1.0, 1.0, 1.0, 1.0)
+outline_modulate = Color(0.15, 0.05, 0.1, 1.0)
+
+[node name="Banderin1" type="MeshInstance3D" parent="."]
+script = ExtResource("Script_2")
+tipo = 3
+tamano = Vector3(0.5, 0.6, 0.05)
+radio = 0.04
+material = SubResource("StandardMaterial3D_4")
+position = Vector3(0.0, 4.25, -3.0)
+rotation = Vector3(0.0, 1.570796, 3.141593)
+
+[node name="Banderin2" type="MeshInstance3D" parent="."]
+script = ExtResource("Script_2")
+tipo = 3
+tamano = Vector3(0.5, 0.6, 0.05)
+radio = 0.04
+material = SubResource("StandardMaterial3D_5")
+position = Vector3(0.0, 4.25, -1.8)
+rotation = Vector3(0.0, 1.570796, 3.141593)
+
+[node name="Banderin3" type="MeshInstance3D" parent="."]
+script = ExtResource("Script_2")
+tipo = 3
+tamano = Vector3(0.5, 0.6, 0.05)
+radio = 0.04
+material = SubResource("StandardMaterial3D_6")
+position = Vector3(0.0, 4.25, -0.6)
+rotation = Vector3(0.0, 1.570796, 3.141593)
+
+[node name="Banderin4" type="MeshInstance3D" parent="."]
+script = ExtResource("Script_2")
+tipo = 3
+tamano = Vector3(0.5, 0.6, 0.05)
+radio = 0.04
+material = SubResource("StandardMaterial3D_7")
+position = Vector3(0.0, 4.25, 0.6)
+rotation = Vector3(0.0, 1.570796, 3.141593)
+
+[node name="Banderin5" type="MeshInstance3D" parent="."]
+script = ExtResource("Script_2")
+tipo = 3
+tamano = Vector3(0.5, 0.6, 0.05)
+radio = 0.04
+material = SubResource("StandardMaterial3D_8")
+position = Vector3(0.0, 4.25, 1.8)
+rotation = Vector3(0.0, 1.570796, 3.141593)
+
+[node name="Banderin6" type="MeshInstance3D" parent="."]
+script = ExtResource("Script_2")
+tipo = 3
+tamano = Vector3(0.5, 0.6, 0.05)
+radio = 0.04
+material = SubResource("StandardMaterial3D_9")
+position = Vector3(0.0, 4.25, 3.0)
+rotation = Vector3(0.0, 1.570796, 3.141593)
