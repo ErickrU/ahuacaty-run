@@ -495,12 +495,18 @@ func _nivel3() -> void:
 	# Parado en medio del camino, delante del cañón, la bola tiene que golpearlo
 	await _teletransportar(jugador, Vector3(148.0, 3.7, 0.0), -90, -14)
 	var golpeado := false
+	var cerca := 99.0      # distancia mínima bola–jugador (diagnóstico si falla)
+	var bolas := 0
 	for i in 240:
 		await get_tree().physics_frame
 		if jugador.sin_control > 0.0:
 			golpeado = true
 			break
-	_comprobar(golpeado, "una bola de nieve que llega al jugador lo empuja")
+		bolas = maxi(bolas, lanzador._proyectiles.size())
+		for p in lanzador._proyectiles:
+			cerca = minf(cerca, (p[0] as Node3D).global_position.distance_to(jugador.global_position + Vector3(0, 0.9, 0)))
+	_comprobar(golpeado, "una bola de nieve que llega al jugador lo empuja (bolas %d, mínima distancia %.2f m, jugador en %s, fps %d)"
+		% [bolas, cerca, jugador.global_position.snappedf(0.01), Engine.get_frames_per_second()])
 	await _teletransportar(jugador, Vector3(178.5, 3.7, 0.0), -90, -16)
 	await _esperar(0.7)
 	await _capturar("n3_lago")
