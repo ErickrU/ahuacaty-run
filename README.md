@@ -259,6 +259,7 @@ exportado/      salida de herramientas/exportar.sh (DMG, zips, servidor); Godot 
 docs/           informe (HTML + PDF), imágenes y documentación
 _prototipo_anterior/  las escenas de prueba originales (Godot las ignora)
 export_presets.cfg   presets de exportación (macOS, Windows, Linux, servidor dedicado)
+LICENSE         licencia MIT
 icon.png        icono del juego (lo genera capturas.gd a partir de la ficha de Ahuacaty)
 ```
 
@@ -301,6 +302,19 @@ icon.png        icono del juego (lo genera capturas.gd a partir de la ficha de A
   Font License 1.1, ver `fuentes/OFL.txt`).
 - **Motor:** [Godot Engine](https://godotengine.org/) 4.7 (Forward+, Jolt
   Physics), licencia MIT. Los ejecutables exportados incluyen el motor.
+
+### Licencia
+
+[MIT](LICENSE) © 2026 Erick Alexander Rangel Urbina. Puedes usar, copiar,
+modificar y redistribuir el código, las escenas, los niveles, los modelos
+(incluido el personaje), los efectos de sonido y la documentación de este
+proyecto, también con fines comerciales, **siempre que conserves el aviso de
+copyright y la licencia**, es decir, que digas que el original es mío.
+
+Lo que no es mío mantiene su propia licencia y no queda cubierto por la MIT:
+la música de Kevin MacLeod (`sonidos/musica_*.ogg`, CC BY 4.0: hay que
+atribuírsela a él), la fuente Fredoka (`fuentes/`, OFL 1.1) y el motor Godot
+incluido en los ejecutables (MIT de sus autores).
 
 Proyecto escolar hecho por afición. «Fall Guys» es una marca de Mediatonic /
 Epic Games; este juego se inspira en su estilo, no usa ningún recurso suyo y no
