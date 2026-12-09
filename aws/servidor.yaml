@@ -15,7 +15,7 @@ Parameters:
   CidrPermitido:
     Type: String
     AllowedPattern: '^(\d{1,3}\.){3}\d{1,3}/\d{1,2}$'
-    ConstraintDescription: Debe ser un CIDR IPv4, por ejemplo 0.0.0.0/0 o 189.203.10.0/24.
+    ConstraintDescription: Debe ser un CIDR IPv4, por ejemplo 0.0.0.0/0 o 203.0.113.0/24.
     Description: >-
       Desde que direcciones se puede llegar al puerto del juego. 0.0.0.0/0 = cualquier maquina de
       internet puede hablar con el servidor (solo la clave de la sala impide entrar a jugar). Para
