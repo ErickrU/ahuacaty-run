@@ -24,7 +24,7 @@ El informe del proyecto es [`docs/Ahuacaty Run.pdf`](docs/Ahuacaty%20Run.pdf)
 |---|---|
 | Jugar y editar | [Godot 4.7](https://godotengine.org/download) o superior, versión estándar (GDScript; no hace falta .NET). Tarjeta gráfica con Vulkan, Metal o Direct3D 12 (renderizador Forward+). |
 | Regenerar niveles, modelos y sonidos | Python 3.8 o superior, sin paquetes adicionales. |
-| Pruebas automáticas y capturas | Godot con ventana (no vale `--headless`: renderiza de verdad). Tardan unos 10 minutos. |
+| Pruebas automáticas y capturas | Godot con ventana (no vale `--headless`: renderiza de verdad). Tardan unos 3 minutos en un Mac con M5. |
 | Informe en PDF | [ImageMagick 7](https://imagemagick.org) (`magick`) y Google Chrome o Chromium. |
 | Exportar ejecutables | Plantillas de exportación de Godot 4.7 (Editor → Gestionar plantillas de exportación). |
 | Servidor en AWS | Una cuenta de AWS propia y [AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html). |
@@ -43,7 +43,7 @@ cd ahuacaty-run
 ```
 
 1. Abre Godot, pulsa **Importar** y elige `project.godot`. La primera vez
-   importa el modelo, la fuente, los sonidos y la música (medio minuto; crea la
+   importa el modelo, la fuente, los sonidos y la música (unos segundos; crea la
    carpeta `.godot/`, que no se versiona).
 2. Pulsa **Play** (F5 / Cmd+B). La escena principal es el menú
    (`escenas/menu_principal.tscn`): elige un modo y, en Carrera, un nivel.
@@ -54,11 +54,15 @@ Para probar un nivel o minijuego directo: abre `escenas/nivel3.tscn`,
 Lo mismo desde la terminal, con `godot` en el `PATH`:
 
 ```sh
-godot --headless --path . --import      # primera vez: importa los recursos
+godot --headless --path . --import      # primera vez: importa los recursos (*)
 godot --path .                          # jugar
 godot --path . -e                       # abrir el editor
 godot --path . res://escenas/nivel3.tscn   # arrancar en un nivel concreto
 ```
+
+(*) En esa primera importación Godot escribe errores sobre `Fredoka.ttf` y
+`tema.tres`: intenta cargar el tema antes de haber importado la fuente. Son
+inofensivos y no vuelven a salir.
 
 El juego arranca a pantalla completa; se cambia en *Ajustes* (menú principal o pausa).
 
@@ -77,7 +81,7 @@ pasar ese aviso, y cómo firmarlo si se tiene certificado, en
 ## Pruebas
 
 ```sh
-godot --path . res://capturas/capturas.tscn                     # todo: 117 comprobaciones, ~10 min
+godot --path . res://capturas/capturas.tscn                     # todo: 117 comprobaciones, unos 3 min
 godot --path . res://capturas/capturas.tscn -- solo=en_linea    # una sección (menu, nivel1…nivel5, galletas, fiebre, en_linea, fichas)
 ```
 

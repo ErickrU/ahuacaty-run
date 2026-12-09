@@ -497,7 +497,7 @@ func _nivel3() -> void:
 	var golpeado := false
 	var cerca := 99.0      # distancia mínima bola–jugador (diagnóstico si falla)
 	var bolas := 0
-	for i in 240:
+	for i in 420:   # 7 s: al menos dos disparos (uno cada 2,4 s), por si el primero ya iba de salida
 		await get_tree().physics_frame
 		if jugador.sin_control > 0.0:
 			golpeado = true
@@ -670,7 +670,8 @@ func _fiebre() -> void:
 	var antes: int = juego.get_node("Coleccionables").get_child_count()
 	await _teletransportar(jugador, nacho.global_position + Vector3(0, 0.1, 0), -90, -22)
 	await _esperar(0.5)
-	_comprobar(juego.nachos == 1 and juego.score >= 10, "recoger un nacho suma puntos (score=%d)" % juego.score)
+	# Los nachos salen en sitios al azar: a veces el de reemplazo aparece encima del jugador y recoge dos
+	_comprobar(juego.nachos >= 1 and juego.score >= 10 * juego.nachos, "recoger un nacho suma puntos (nachos=%d, score=%d)" % [juego.nachos, juego.score])
 	_comprobar(juego.get_node("Coleccionables").get_child_count() >= antes, "al recoger un nacho aparece otro")
 	await _teletransportar(jugador, Vector3(-9.0, 0.1, 0.0), -90, -26)
 	await _esperar(0.4)
@@ -1046,14 +1047,15 @@ func _capturar_elementos() -> void:
 		camara.look_at(mira)
 		await _esperar(0.7)
 		await _capturar("ficha_" + ficha[0])
-		if ficha[0] == "personaje":
+		if ficha[0] == "personaje" and "icono" in OS.get_cmdline_user_args():
 			await _capturar_icono(camara, e, mat)
 		nodo.queue_free()
 		await _esperar(0.1)
 	estudio.queue_free()
 
 
-# Icono del juego (res://icon.png, 1024x1024): recorte cuadrado de la ficha de
+# Icono del juego (res://icon.png, 1024x1024). Solo se regenera con «-- solo=fichas icono»,
+# para que ejecutar las pruebas no cambie archivos versionados. Recorte cuadrado de la ficha de
 # Ahuacaty con las esquinas redondeadas (como los iconos de macOS). Lo usan las
 # exportaciones (export_presets.cfg) y la ventana del juego.
 func _capturar_icono(camara: Camera3D, entorno: Environment, suelo: StandardMaterial3D) -> void:

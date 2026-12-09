@@ -40,8 +40,8 @@ instalaciones habituales).
   de loopback). Necesita ImageMagick (`magick`) y Google Chrome. Para repetir
   solo una parte: `godot --path . res://capturas/capturas.tscn -- solo=nivel4,fichas`
   (secciones: `menu`, `nivel1` … `nivel5`, `galletas`, `fiebre`, `en_linea`,
-  `fichas`). La sección `fichas` también regenera `icon.png` (1024×1024, esquinas
-  redondeadas) a partir de la ficha de Ahuacaty.
+  `fichas`). Con `-- solo=fichas icono` regenera además `icon.png` (1024×1024,
+  esquinas redondeadas) a partir de la ficha de Ahuacaty.
 - `godot --headless --path . res://capturas/probar_servidor.tscn -- servidor=IP:7777 clave=...`
   comprueba un servidor dedicado real: entra, verifica que queda registrado y
   que una clave equivocada se rechaza. Sale con código 0 si todo va bien.
