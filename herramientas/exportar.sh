@@ -33,6 +33,12 @@ PLATAFORMAS=("$@")
 
 mkdir -p "$SALIDA"
 touch "$SALIDA/.gdignore"
+# Clon recién hecho: importar los recursos antes de exportar (crea .godot/)
+if [[ ! -d .godot/imported ]]; then
+  echo "== Primera importación de recursos"
+  "$GODOT" --headless --path . --import > /dev/null 2>&1 || true
+  "$GODOT" --headless --path . --import > /dev/null 2>&1 || true   # la 2.ª pasada ya carga el tema con la fuente importada
+fi
 PRESETS="$RAIZ/export_presets.cfg"
 cp "$PRESETS" "$SALIDA/.export_presets.antes"
 restaurar() { cp "$SALIDA/.export_presets.antes" "$PRESETS"; rm -f "$SALIDA/.export_presets.antes"; }
