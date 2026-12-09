@@ -97,5 +97,6 @@ for p in "${PLATAFORMAS[@]}"; do
 done
 
 echo "== Resultado (versión $VERSION)"
-(cd "$SALIDA" && shasum -a 256 *.dmg *.zip 2>/dev/null | tee SHA256SUMS.txt)
-du -sh "$SALIDA"/*.dmg "$SALIDA"/*.zip 2>/dev/null || true
+# (N): si solo se exportó una plataforma no hay .dmg o .zip de las demás
+(cd "$SALIDA" && shasum -a 256 *.dmg(N) *.zip(N) | tee SHA256SUMS.txt)
+du -sh "$SALIDA"/*.dmg(N) "$SALIDA"/*.zip(N)
